@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import Drink from "../model/drink.model.js";
 import Order from "../model/order.model.js";
 import Topping from "../model/topping.model.js";
-import Hours from "../model/hours.model.js";
+import Location from "../model/location.model.js";
 dotenv.config();
 
 const stripePrivateKey = process.env.STRIPE_PRIVATE_KEY?.trim();
@@ -37,7 +37,7 @@ export const postCheckout = async (req, res) => {
       typeof email !== "string" ||
       !isValidEmail(email.trim()) ||
       typeof pickupDate !== "string" ||
-      !isValidPickupDate(pickupDate) ||
+      !isValidPickupDateValue(pickupDate) ||
       typeof pickupTime !== "string" ||
       !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(pickupTime) ||
       typeof location !== "string" ||
@@ -51,10 +51,11 @@ export const postCheckout = async (req, res) => {
       });
     }
 
-    const pickupLocation = await Hours.findOne({ name: location.trim() });
+    const pickupLocation = await Location.findOne({ name: location.trim() });
     if (
       !pickupLocation ||
-      !isAvailablePickupSlot(pickupDate, pickupTime, pickupLocation.hours)
+      !isValidPickupDate(pickupDate, pickupLocation.timezone) ||
+      !isAvailablePickupSlot(pickupDate, pickupTime, pickupLocation)
     ) {
       return res.status(400).json({
         error: "The selected pickup location, date, or time is unavailable.",
@@ -294,9 +295,10 @@ export const handleStripeWebhook = async (req, res) => {
   }
 
   if (
-    !["checkout.session.completed", "checkout.session.async_payment_succeeded"].includes(
-      event.type,
-    )
+    ![
+      "checkout.session.completed",
+      "checkout.session.async_payment_succeeded",
+    ].includes(event.type)
   ) {
     return res.json({ received: true });
   }
@@ -319,7 +321,9 @@ export const handleStripeWebhook = async (req, res) => {
       { new: false, runValidators: true },
     );
     if (!order) {
-      console.error(`Paid Stripe Checkout Session references missing order ${orderId}.`);
+      console.error(
+        `Paid Stripe Checkout Session references missing order ${orderId}.`,
+      );
       return res.status(500).json({ error: "Order could not be updated." });
     }
 
@@ -336,42 +340,38 @@ const addSurchargeFee = (totalPrice) => {
 };
 
 const isValidEmail = (email) =>
-  email.length <= 254 &&
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-const pickupTimeZone = "America/Los_Angeles";
-const pickupDateTimeFormatter = new Intl.DateTimeFormat("en-US", {
-  timeZone: pickupTimeZone,
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
-
-const getPickupDateTimeParts = () =>
+const getDateTimeParts = (timeZone, date = new Date()) =>
   Object.fromEntries(
-    pickupDateTimeFormatter
-      .formatToParts(new Date())
+    new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(date)
       .filter(({ type }) => type !== "literal")
       .map(({ type, value }) => [type, value]),
   );
 
-const isValidPickupDate = (dateValue) => {
+const isValidPickupDateValue = (dateValue) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
     return false;
   }
 
   const date = new Date(`${dateValue}T00:00:00.000Z`);
-  if (
-    Number.isNaN(date.getTime()) ||
-    date.toISOString().slice(0, 10) !== dateValue
-  ) {
-    return false;
-  }
+  return (
+    !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === dateValue
+  );
+};
 
-  const { year, month, day } = getPickupDateTimeParts();
+const isValidPickupDate = (dateValue, timeZone) => {
+  const { year, month, day } = getDateTimeParts(timeZone);
   const todayValue = `${year}-${month}-${day}`;
   const latestPickupDate = new Date(`${todayValue}T00:00:00.000Z`);
   latestPickupDate.setUTCDate(latestPickupDate.getUTCDate() + 14);
@@ -379,58 +379,35 @@ const isValidPickupDate = (dateValue) => {
   return dateValue >= todayValue && dateValue <= latestPickupDateValue;
 };
 
-const isAvailablePickupSlot = (dateValue, timeValue, hours) => {
+const isAvailablePickupSlot = (dateValue, timeValue, location) => {
+  const { hours, timezone } = location;
   if (!Array.isArray(hours)) {
     return false;
   }
 
-  const date = new Date(`${dateValue}T00:00:00.000Z`);
-  const dayLabels = ["Sun", "Mon", "Tues", "Wed", "Thu", "Fri", "Sat"];
-  const dayHours = hours.find(
-    (entry) => entry.dayOfTheWeek === dayLabels[date.getUTCDay()],
-  )?.hours;
-  if (typeof dayHours !== "string" || dayHours.toLowerCase() === "closed") {
+  const [year, month, day] = dateValue.split("-").map(Number);
+  const dayOfWeek = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+  const daySchedule = hours.find((entry) => entry.dayOfWeek === dayOfWeek);
+  if (!daySchedule || daySchedule.isClosed) {
     return false;
   }
 
   const [hour, minute] = timeValue.split(":").map(Number);
   const requestedMinutes = hour * 60 + minute;
-  const { year, month, day, hour: currentHour, minute: currentMinute } =
-    getPickupDateTimeParts();
-  const todayValue = `${year}-${month}-${day}`;
+  const nowParts = getDateTimeParts(timezone);
+  const todayValue = `${nowParts.year}-${nowParts.month}-${nowParts.day}`;
   if (
     dateValue === todayValue &&
-    requestedMinutes <= Number(currentHour) * 60 + Number(currentMinute)
+    requestedMinutes <= Number(nowParts.hour) * 60 + Number(nowParts.minute)
   ) {
     return false;
   }
 
-  const timeRangePattern =
-    /^(\d{1,2})(?::(\d{2}))?\s*(am|pm)\s*-\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/i;
-
-  return dayHours.split(",").some((range) => {
-    const match = range.trim().match(timeRangePattern);
-    if (!match) {
-      return false;
-    }
-
-    const toMinutes = (rangeHour, rangeMinute, meridiem) => {
-      const hour = Number(rangeHour);
-      const minute = Number(rangeMinute ?? 0);
-      if (hour < 1 || hour > 12 || minute > 59) {
-        return null;
-      }
-
-      return (
-        ((hour % 12) + (meridiem.toLowerCase() === "pm" ? 12 : 0)) * 60 +
-        minute
-      );
-    };
-    const start = toMinutes(match[1], match[2], match[3]);
-    const end = toMinutes(match[4], match[5], match[6]);
-    if (start === null || end === null || end <= start) {
-      return false;
-    }
+  return daySchedule.intervals.some(({ open, close }) => {
+    const [openHour, openMinute] = open.split(":").map(Number);
+    const [closeHour, closeMinute] = close.split(":").map(Number);
+    const start = openHour * 60 + openMinute;
+    const end = close === "24:00" ? 24 * 60 : closeHour * 60 + closeMinute;
 
     return (
       requestedMinutes >= start &&

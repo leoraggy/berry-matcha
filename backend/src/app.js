@@ -2,7 +2,7 @@ import cors from "cors";
 import express from "express";
 import session from "express-session";
 import drinkRouter from "./routes/drink.routes.js";
-import hoursRouter from "./routes/hours.routes.js";
+import locationRouter from "./routes/location.routes.js";
 import orderRouter from "./routes/order.routes.js";
 import cartRouter from "./routes/cart.routes.js";
 import checkoutRouter from "./routes/checkout.routes.js";
@@ -12,6 +12,13 @@ import passport from "passport";
 import authRouter from "./routes/auth.routes.js";
 import { handleStripeWebhook } from "./controller/checkout.controller.js";
 import mongoose from "mongoose";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const frontendDistPath = resolve(
+  dirname(fileURLToPath(import.meta.url)),
+  "../dist",
+);
 
 export const createApp = ({
   sessionStore,
@@ -22,7 +29,6 @@ export const createApp = ({
       "SESSION_SECRET must be set to a random value of at least 32 characters.",
     );
   }
-
   const app = express();
 
   app.post(
@@ -38,7 +44,7 @@ export const createApp = ({
 
   const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
-    limit: 100,
+    limit: 1000,
     standardHeaders: "draft-8",
     legacyHeaders: false,
   });
@@ -76,7 +82,7 @@ export const createApp = ({
   app.use(passport.initialize());
 
   app.get("/health/live", (req, res) => {
-    res.status(200).json({ status: "ok " });
+    res.status(200).json({ status: "ok" });
   });
   app.get("/health/ready", (_req, res) => {
     const databaseReady = mongoose.connection.readyState === 1;
@@ -91,7 +97,7 @@ export const createApp = ({
 
   app.use("/api/auth", authRouter);
   app.use("/api/drinks", drinkRouter);
-  app.use("/api/hours", hoursRouter);
+  app.use("/api/locations", locationRouter);
   app.use("/api/orders", orderRouter);
   app.use("/api/cart", cartRouter);
   app.use("/api/toppings", toppingRouter);
@@ -103,6 +109,11 @@ export const createApp = ({
     }
     console.error("Unhandled request error:", error.message);
     return res.status(500).json({ error: "Internal server error." });
+  });
+
+  app.use(express.static(frontendDistPath));
+  app.get("/{*path}", (_req, res) => {
+    res.sendFile(resolve(frontendDistPath, "index.html"));
   });
 
   return app;

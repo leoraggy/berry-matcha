@@ -1,6 +1,6 @@
 .admin-page {
   min-height: 100vh;
-  padding: 3rem 5% 5rem;
+  padding: 3rem 10% 5rem 10%;
   background: #fed9e9;
   color: #263a2a;
 }
@@ -393,6 +393,16 @@
 
   .admin-drink-form {
     grid-template-columns: 1fr;
+  }
+
+  .admin-hours-heading,
+  .admin-location-fields {
+    align-items: stretch;
+    grid-template-columns: 1fr;
+  }
+
+  .admin-hours-heading {
+    flex-direction: column;
   }
 
   .admin-field-wide {

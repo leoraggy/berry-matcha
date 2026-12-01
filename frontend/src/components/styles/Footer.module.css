@@ -56,3 +56,9 @@
     margin: 0 auto;
   }
 }
+
+@media (max-width: 800px) {
+  .footer {
+    padding-left: 10%;
+  }
+}

@@ -31,12 +31,3 @@ export const removeCartItem = (cartItemId) =>
   request(`${CART_API_URL}/items/${encodeURIComponent(cartItemId)}`, {
     method: "DELETE",
   });
-
-export const formatOrderDate = (value) =>
-  new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(new Date(value));

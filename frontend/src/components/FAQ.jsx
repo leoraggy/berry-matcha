@@ -4,11 +4,6 @@ import styles from "./styles/FAQ.module.css";
 const accordionData = [
   { title: "Do you take delivery?", content: "Currently pickup only." },
   {
-    title: "When are you available for pickups?",
-    content:
-      "My availability changes each quarter. You can find my current pickup availability in the footer.",
-  },
-  {
     title: "Do you have toppings?",
     content: "Yes, currently have cream topping.",
   },
@@ -33,7 +28,7 @@ function FAQ() {
   };
 
   return (
-    <section className={styles.faq} aria-labelledby={`${accordionId}-heading`}>
+    <div className={styles.faq}>
       <h2 id={`${accordionId}-heading`} className={styles.heading}>
         FAQ
       </h2>
@@ -74,7 +69,7 @@ function FAQ() {
           );
         })}
       </div>
-    </section>
+    </div>
   );
 }
 

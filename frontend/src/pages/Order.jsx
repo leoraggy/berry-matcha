@@ -6,47 +6,54 @@ import Error from "../components/Error";
 import OrderSummary from "../components/OrderSummary";
 import { createCheckoutSession } from "../data/checkoutService";
 import { getCart, removeCartItem } from "../data/cartService";
+import LocationRepository from "../data/locationRepository";
 
-const dayLabels = ["Sun", "Mon", "Tues", "Wed", "Thu", "Fri", "Sat"];
+const locationRepository = new LocationRepository();
 
-const formatLocalDate = (date) => {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-};
+const getDateTimeParts = (date, timeZone) =>
+  Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(date)
+      .filter(({ type }) => type !== "literal")
+      .map(({ type, value }) => [type, value]),
+  );
 
 const getPickupTimeOptions = (dateValue, location, now) => {
   if (!dateValue || !Array.isArray(location?.hours)) {
     return [];
   }
 
-  const date = new Date(`${dateValue}T00:00:00`);
-  const dayHours = location.hours.find(
-    (entry) => entry.dayOfTheWeek === dayLabels[date.getDay()],
-  )?.hours;
-  if (typeof dayHours !== "string" || dayHours.toLowerCase() === "closed") {
+  const [year, month, day] = dateValue.split("-").map(Number);
+  const dayOfWeek = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+  const daySchedule = location.hours.find(
+    (entry) => entry.dayOfWeek === dayOfWeek,
+  );
+  if (!daySchedule || daySchedule.isClosed) {
     return [];
   }
 
-  const isToday = dateValue === formatLocalDate(now);
-  const currentMinutes = now.getHours() * 60 + now.getMinutes();
+  const timezone = location.timezone || "America/Los_Angeles";
+  const nowParts = getDateTimeParts(now, timezone);
+  const todayValue = `${nowParts.year}-${nowParts.month}-${nowParts.day}`;
+  const isToday = dateValue === todayValue;
+  const currentMinutes = Number(nowParts.hour) * 60 + Number(nowParts.minute);
   const options = [];
-  for (const range of dayHours.split(",")) {
-    const match = range
-      .trim()
-      .match(
-        /^(\d{1,2})(?::(\d{2}))?\s*(am|pm)\s*-\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/i,
-      );
-    if (!match) {
-      continue;
-    }
-
-    const toMinutes = (hour, minute, meridiem) =>
-      ((Number(hour) % 12) + (meridiem.toLowerCase() === "pm" ? 12 : 0)) * 60 +
-      Number(minute ?? 0);
-    const start = toMinutes(match[1], match[2], match[3]);
-    const end = toMinutes(match[4], match[5], match[6]);
+  for (const interval of daySchedule.intervals) {
+    const [openHour, openMinute] = interval.open.split(":").map(Number);
+    const [closeHour, closeMinute] = interval.close.split(":").map(Number);
+    const start = openHour * 60 + openMinute;
+    const end =
+      interval.close === "24:00"
+        ? 24 * 60
+        : closeHour * 60 + closeMinute;
     for (let time = start; time < end; time += 30) {
       if (isToday && time <= currentMinutes) {
         continue;
@@ -56,10 +63,10 @@ const getPickupTimeOptions = (dateValue, location, now) => {
       const hour12 = hour24 % 12 || 12;
       const minute = String(time % 60).padStart(2, "0");
       const meridiem = hour24 < 12 ? "AM" : "PM";
-      options.push({
-        value: `${String(hour24).padStart(2, "0")}:${minute}`,
-        label: `${hour12}:${minute} ${meridiem}`,
-      });
+      const value = `${String(hour24).padStart(2, "0")}:${minute}`;
+      if ((time - start) % 30 === 0) {
+        options.push({ value, label: `${hour12}:${minute} ${meridiem}` });
+      }
     }
   }
 
@@ -89,21 +96,17 @@ function Order() {
 
     const loadOrderData = async () => {
       try {
-        const [hoursResponse, cartData] = await Promise.all([
-          fetch("/api/hours"),
+        const [locations, cartData] = await Promise.all([
+          locationRepository.getAllLocations(),
           getCart(),
         ]);
-        const hoursData = await hoursResponse.json();
-        if (!hoursResponse.ok) {
-          throw new Error(hoursData.message || "Unable to load pickup hours.");
-        }
-        if (!Array.isArray(hoursData)) {
-          throw new Error("Pickup hours response was not a list of locations.");
+        if (!Array.isArray(locations)) {
+          throw new Error("Locations response was not a list.");
         }
 
         if (active) {
           setCart(cartData);
-          setPickupLocations(hoursData);
+          setPickupLocations(locations);
         }
       } catch (requestError) {
         if (active) {
@@ -134,15 +137,20 @@ function Order() {
   const maxDaysAhead = 14;
   const pickupDates = [];
   if (selectedLocation) {
+    const timezone = selectedLocation.timezone || "America/Los_Angeles";
+    const dateParts = getDateTimeParts(now, timezone);
+    const [year, month, day] = [
+      Number(dateParts.year),
+      Number(dateParts.month),
+      Number(dateParts.day),
+    ];
     for (
       let daysAhead = minDaysAhead;
       daysAhead <= maxDaysAhead;
       daysAhead += 1
     ) {
-      const date = new Date(now);
-      date.setHours(0, 0, 0, 0);
-      date.setDate(date.getDate() + daysAhead);
-      const value = formatLocalDate(date);
+      const date = new Date(Date.UTC(year, month - 1, day + daysAhead));
+      const value = date.toISOString().slice(0, 10);
       if (getPickupTimeOptions(value, selectedLocation, now).length > 0) {
         pickupDates.push({
           value,
@@ -150,6 +158,7 @@ function Order() {
             weekday: "long",
             month: "long",
             day: "numeric",
+            timeZone: "UTC",
           }).format(date),
         });
       }

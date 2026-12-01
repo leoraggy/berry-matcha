@@ -42,27 +42,16 @@ function EditModal({
         }
       }}
     >
-      <div
-        className={styles["admin-modal"]}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="admin-modal-title"
-      >
+      <div className={styles["admin-modal"]} role="dialog">
         <div className={styles["admin-modal-heading"]}>
           <div>
             <h2 id="admin-modal-title">
               {editingId ? "Edit drink" : "Add a new drink"}
             </h2>
-            <p>
-              {editingId
-                ? "Update the drink details below."
-                : "Add a drink to the menu."}
-            </p>
           </div>
           <button
             type="button"
             className={styles["admin-modal-close"]}
-            aria-label="Close dialog"
             onClick={onClose}
             disabled={saving}
           >
@@ -104,6 +93,15 @@ function EditModal({
               <option value="Tea">Tea</option>
             </select>
           </label>
+          <label className={styles["admin-field-wide"]}>
+            Description
+            <textarea
+              name="description"
+              rows="3"
+              value={formData.description}
+              onChange={onChange}
+            />
+          </label>
           <label>
             Drink image
             <input
@@ -120,15 +118,6 @@ function EditModal({
                 alt="Drink preview"
               />
             )}
-          </label>
-          <label className={styles["admin-field-wide"]}>
-            Description
-            <textarea
-              name="description"
-              rows="3"
-              value={formData.description}
-              onChange={onChange}
-            />
           </label>
           <label className={styles["admin-field-wide"]}>
             Allergens

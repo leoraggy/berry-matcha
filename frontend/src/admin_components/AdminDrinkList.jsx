@@ -11,7 +11,7 @@ function AdminDrinkList({ drinks, drinkSales, deletingId, onEdit, onDelete }) {
     );
 
     return (
-      <section className={styles["admin-menu-section"]} key={category}>
+      <div className={styles["admin-menu-section"]} key={category}>
         <div className={styles["line-container"]}>
           <span className={styles["line-text"]}>{category}</span>
         </div>
@@ -48,7 +48,7 @@ function AdminDrinkList({ drinks, drinkSales, deletingId, onEdit, onDelete }) {
                       className={styles["admin-edit-button"]}
                       onClick={() => onEdit(drink)}
                     >
-                      Edit drink
+                      Edit
                     </button>
                     <button
                       type="button"
@@ -56,9 +56,7 @@ function AdminDrinkList({ drinks, drinkSales, deletingId, onEdit, onDelete }) {
                       onClick={() => onDelete(drink)}
                       disabled={deletingId !== null}
                     >
-                      {deletingId === drink._id
-                        ? "Deleting..."
-                        : "Delete drink"}
+                      {deletingId === drink._id ? "Deleting..." : "Delete"}
                     </button>
                   </div>
                 </div>
@@ -70,7 +68,7 @@ function AdminDrinkList({ drinks, drinkSales, deletingId, onEdit, onDelete }) {
             No drinks in this category yet.
           </p>
         )}
-      </section>
+      </div>
     );
   });
 }

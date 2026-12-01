@@ -3,7 +3,7 @@ import styles from "./styles/SimpleBarChart.module.css";
 
 const SimpleBarChart = ({ data }) => {
   return (
-    <section className={styles["sales-chart-section"]}>
+    <div className={styles["sales-chart-section"]}>
       <h2>Drinks sold</h2>
       {data.length ? (
         <BarChart
@@ -35,7 +35,7 @@ const SimpleBarChart = ({ data }) => {
       ) : (
         <p>No drinks to report yet.</p>
       )}
-    </section>
+    </div>
   );
 };
 

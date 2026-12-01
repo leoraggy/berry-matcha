@@ -1,8 +1,7 @@
-import "/headshot.jpg";
-import "/kitchen.jpg";
 import styles from "./styles/About.module.css";
 import RevealOnScroll from "../components/RevealOnScroll";
 import FAQ from "../components/FAQ";
+import Hours from "../components/Hours";
 function About() {
   return (
     <div className={styles["about-page"]}>
@@ -29,7 +28,7 @@ function About() {
                   got encouraged to start a matcha business so here I am!
                 </p>
               </div>
-              <img src="headshot.jpg" alt="image of owner" width={"100%"} />
+              <img src="/headshot.jpg" alt="image of owner" width={"100%"} />
             </div>
           </div>
         </div>
@@ -59,10 +58,12 @@ function About() {
 
           <img
             className={styles.kitchen}
-            src="kitchen.jpg"
+            src="/kitchen.jpg"
             alt="image of kitchen"
             width={"100%"}
           />
+
+          <Hours />
         </RevealOnScroll>
 
         <RevealOnScroll className={styles.section}>

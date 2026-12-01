@@ -1,11 +1,3 @@
-import "/banner.jpg";
-import "/whisk.JPG";
-import "/thai.JPG";
-import "/lineofmatcha.JPG";
-import "/group1.JPG";
-import "/group2.JPG";
-import "/instagram.png";
-import "/mobilebanner.jpg";
 import styles from "./styles/Home.module.css";
 import { Link } from "react-router-dom";
 import RevealOnScroll from "../components/RevealOnScroll";
@@ -16,9 +8,9 @@ function Home() {
       <title>Berry Matcha</title>
       <RevealOnScroll>
         <picture>
-          <source media="(min-width: 800px)" srcSet="banner.jpg" />
+          <source media="(min-width: 800px)" srcSet="/banner.jpg" />
           <img
-            src="mobilebanner.jpg"
+            src="/mobilebanner.jpg"
             style={{ width: "100%", height: "auto" }}
           />
         </picture>
@@ -35,7 +27,7 @@ function Home() {
             Learn More
           </Link>
         </div>
-        <img src="whisk.JPG" alt="" width={250} />
+        <img src="/whisk.JPG" alt="" width={250} />
       </RevealOnScroll>
 
       <RevealOnScroll className={styles["picture-container"]}>
@@ -43,15 +35,15 @@ function Home() {
           Join us in our Berry Matcha journey by following our social media!
         </h2>
         <div className={styles["grid-container"]}>
-          <img src="group1.JPG" alt="" />
+          <img src="/group1.JPG" alt="" />
           <img
-            src="lineofmatcha.JPG"
+            src="/lineofmatcha.JPG"
             alt=""
             id="matcha"
             className={styles.matcha}
           />
-          <img src="thai.JPG" alt="" id="thai" className={styles.thai} />
-          <img src="group2.JPG" alt="" id="group2" className={styles.group2} />
+          <img src="/thai.JPG" alt="" id="thai" className={styles.thai} />
+          <img src="/group2.JPG" alt="" id="group2" className={styles.group2} />
         </div>
         <h1 className={styles.instagram}>
           Follow me on instagram{"  "}

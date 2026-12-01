@@ -6,7 +6,6 @@ import Loading from "../components/Loading";
 function AdminRoute() {
   const authError = new URLSearchParams(window.location.search).get("error");
   const [status, setStatus] = useState(authError ? "denied" : "checking");
-  const [adminEmail, setAdminEmail] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -30,7 +29,6 @@ function AdminRoute() {
       })
       .then((admin) => {
         if (active && admin) {
-          setAdminEmail(admin.email);
           setStatus("authenticated");
         }
       })

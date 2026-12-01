@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
   retrieve: vi.fn(),
   constructEvent: vi.fn(),
   findByIdAndUpdate: vi.fn(),
-  hoursFindOne: vi.fn(),
+  locationFindOne: vi.fn(),
 }));
 
 vi.mock("stripe", () => ({
@@ -31,8 +31,8 @@ vi.mock("../src/model/topping.model.js", () => ({
   default: {},
 }));
 
-vi.mock("../src/model/hours.model.js", () => ({
-  default: { findOne: mocks.hoursFindOne },
+vi.mock("../src/model/location.model.js", () => ({
+  default: { findOne: mocks.locationFindOne },
 }));
 
 const response = () => ({
@@ -165,11 +165,17 @@ describe("checkout controller", () => {
     await postCheckout({ body, session: { cart: [{ quantity: 1 }] } }, res);
 
     expect(res.status).toHaveBeenCalledWith(400);
-    expect(mocks.hoursFindOne).not.toHaveBeenCalled();
+    if (overrides.pickupDate === "2099-01-01") {
+      expect(mocks.locationFindOne).toHaveBeenCalledWith({
+        name: "Ellensburg",
+      });
+    } else {
+      expect(mocks.locationFindOne).not.toHaveBeenCalled();
+    }
   });
 
   it("rejects pickup locations not present in the store hours", async () => {
-    mocks.hoursFindOne.mockResolvedValue(null);
+    mocks.locationFindOne.mockResolvedValue(null);
     const date = new Date();
     date.setUTCDate(date.getUTCDate() + 1);
     const pickupDate = date.toISOString().slice(0, 10);
@@ -200,12 +206,13 @@ describe("checkout controller", () => {
     const date = new Date();
     date.setUTCDate(date.getUTCDate() + 1);
     const pickupDate = date.toISOString().slice(0, 10);
-    const dayLabels = ["Sun", "Mon", "Tues", "Wed", "Thu", "Fri", "Sat"];
-    mocks.hoursFindOne.mockResolvedValue({
+    mocks.locationFindOne.mockResolvedValue({
+      timezone: "America/Los_Angeles",
       hours: [
         {
-          dayOfTheWeek: dayLabels[date.getUTCDay()],
-          hours: "9:00am - 5:00pm",
+          dayOfWeek: date.getUTCDay(),
+          isClosed: false,
+          intervals: [{ open: "09:00", close: "17:00" }],
         },
       ],
     });
@@ -227,7 +234,9 @@ describe("checkout controller", () => {
     );
 
     expect(res.status).toHaveBeenCalledWith(400);
-    expect(mocks.hoursFindOne).toHaveBeenCalledWith({ name: "Ellensburg" });
+    expect(mocks.locationFindOne).toHaveBeenCalledWith({
+      name: "Ellensburg",
+    });
   });
 
   it("marks the matching order paid for a verified Stripe event", async () => {

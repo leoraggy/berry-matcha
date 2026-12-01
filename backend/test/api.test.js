@@ -4,7 +4,7 @@ import passport from "passport";
 import request from "supertest";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import drinkRouter from "../src/routes/drink.routes.js";
-import hoursRouter from "../src/routes/hours.routes.js";
+import locationRouter from "../src/routes/location.routes.js";
 import orderRouter from "../src/routes/order.routes.js";
 import cartRouter from "../src/routes/cart.routes.js";
 import toppingRouter from "../src/routes/topping.routes.js";
@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
   drinkFind: vi.fn(),
   toppingFind: vi.fn(),
   toppingSort: vi.fn(),
-  hoursFind: vi.fn(),
+  locationFind: vi.fn(),
 }));
 
 vi.mock("../src/model/drink.model.js", () => ({
@@ -29,8 +29,8 @@ vi.mock("../src/model/topping.model.js", () => ({
   default: { find: mocks.toppingFind },
 }));
 
-vi.mock("../src/model/hours.model.js", () => ({
-  default: { find: mocks.hoursFind },
+vi.mock("../src/model/location.model.js", () => ({
+  default: { find: mocks.locationFind },
 }));
 
 vi.mock("stripe", () => ({
@@ -50,7 +50,7 @@ const createRouterTestApp = () => {
   app.use(passport.initialize());
   app.use("/api/auth", authRouter);
   app.use("/api/drinks", drinkRouter);
-  app.use("/api/hours", hoursRouter);
+  app.use("/api/locations", locationRouter);
   app.use("/api/orders", orderRouter);
   app.use("/api/cart", cartRouter);
   app.use("/api/toppings", toppingRouter);
@@ -94,16 +94,19 @@ describe("API routers", () => {
     expect(mocks.toppingSort).toHaveBeenCalledWith({ name: 1 });
   });
 
-  it("returns store hours", async () => {
-    const hours = [
-      { name: "Southcenter", hours: [{ dayOfTheWeek: "Monday" }] },
+  it("returns locations with weekly hours", async () => {
+    const locations = [
+      {
+        name: "Southcenter",
+        hours: [{ dayOfWeek: 1, isClosed: false, intervals: [] }],
+      },
     ];
-    mocks.hoursFind.mockResolvedValue(hours);
+    mocks.locationFind.mockResolvedValue(locations);
 
-    const response = await request(app).get("/api/hours");
+    const response = await request(app).get("/api/locations");
 
     expect(response.status).toBe(200);
-    expect(response.body).toEqual(hours);
+    expect(response.body).toEqual(locations);
   });
 
   it("returns an empty cart for a new session", async () => {
@@ -132,14 +135,16 @@ describe("API routers", () => {
       request(app).get("/api/drinks/sales"),
       request(app).post("/api/drinks/image"),
       request(app).get("/api/orders"),
+      request(app).get("/api/orders/calendar"),
       request(app).get("/api/orders/507f1f77bcf86cd799439011"),
       request(app).post("/api/orders").send({ name: "Untrusted order" }),
-      request(app).put("/api/hours/location-1").send({ hours: [] }),
+      request(app).post("/api/locations").send({ name: "New location" }),
+      request(app).put("/api/locations/location-1").send({ hours: [] }),
       request(app).post("/api/toppings").send({ name: "Boba" }),
     ]);
 
     expect(responses.map(({ status }) => status)).toEqual([
-      401, 401, 401, 401, 401, 401, 401, 401,
+      401, 401, 401, 401, 401, 401, 401, 401, 401, 401,
     ]);
   });
 });

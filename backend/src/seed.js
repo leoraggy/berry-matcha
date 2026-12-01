@@ -1,8 +1,7 @@
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 import Drink from "./model/drink.model.js";
-import Hours from "./model/hours.model.js";
-import Order from "./model/order.model.js";
+import Location from "./model/location.model.js";
 import Topping from "./model/topping.model.js";
 dotenv.config();
 
@@ -57,63 +56,70 @@ const drinks = [
   },
 ];
 
-const daysOfTheWeek = ["Sun", "Mon", "Tues", "Wed", "Thu", "Fri", "Sat"];
-const pickupHoursByLocation = {
-  "Southcenter Macy's Court": {
-    Fri: "4pm - 8pm",
-    Sat: "4pm - 8pm",
-    Sun: "4pm - 8pm",
+const locations = [
+  {
+    name: "Southcenter Macy's Court",
+    address: "2800 Southcenter Mall, Seattle, WA 98188",
+    timezone: "America/Los_Angeles",
+    hours: [
+      {
+        dayOfWeek: 0,
+        isClosed: false,
+        intervals: [{ open: "15:00", close: "18:00" }],
+      },
+      { dayOfWeek: 1, isClosed: true, intervals: [] },
+      { dayOfWeek: 2, isClosed: true, intervals: [] },
+      { dayOfWeek: 3, isClosed: true, intervals: [] },
+      { dayOfWeek: 4, isClosed: true, intervals: [] },
+      {
+        dayOfWeek: 5,
+        isClosed: false,
+        intervals: [{ open: "15:00", close: "19:00" }],
+      },
+      {
+        dayOfWeek: 6,
+        isClosed: false,
+        intervals: [{ open: "14:00", close: "19:00" }],
+      },
+    ],
   },
-  Ellensburg: {
-    Mon: "9:00am - 10:00am, 4:00pm - 5:00pm",
-    Tues: "10:00am - 5:00pm",
-    Wed: "9:00am - 11:00am, 4:00pm - 5:00pm",
-    Thu: "10:00am - 5:00pm",
+  {
+    name: "Ellensburg",
+    address: "1900 N. Brooklane St Apt i3",
+    timezone: "America/Los_Angeles",
+    hours: [
+      { dayOfWeek: 0, isClosed: true, intervals: [] },
+      {
+        dayOfWeek: 1,
+        isClosed: false,
+        intervals: [
+          { open: "09:00", close: "10:00" },
+          { open: "16:00", close: "17:00" },
+        ],
+      },
+      {
+        dayOfWeek: 2,
+        isClosed: false,
+        intervals: [{ open: "10:00", close: "17:00" }],
+      },
+      {
+        dayOfWeek: 3,
+        isClosed: false,
+        intervals: [
+          { open: "09:00", close: "11:00" },
+          { open: "16:00", close: "17:00" },
+        ],
+      },
+      {
+        dayOfWeek: 4,
+        isClosed: false,
+        intervals: [{ open: "10:00", close: "17:00" }],
+      },
+      { dayOfWeek: 5, isClosed: true, intervals: [] },
+      { dayOfWeek: 6, isClosed: true, intervals: [] },
+    ],
   },
-};
-
-const createExampleOrders = (availableDrinks) => {
-  const sugarOptions = ["Full", "Half", "Zero"];
-  const iceOptions = ["Normal", "Less", "No"];
-
-  return ["Demo Customer"].map((name, index) => {
-    const drinkCount = (index % 3) + 1;
-    const orderDrinks = Array.from({ length: drinkCount }, (_, itemIndex) => {
-      const drink =
-        availableDrinks[(index + itemIndex * 2) % availableDrinks.length];
-      const quantity = ((index + itemIndex) % 2) + 1;
-
-      return {
-        drinkId: drink._id,
-        name: drink.name,
-        price: drink.price,
-        quantity,
-        sugar: sugarOptions[(index + itemIndex) % sugarOptions.length],
-        ice: iceOptions[(index + itemIndex) % iceOptions.length],
-      };
-    });
-
-    const pickupDate = new Date();
-    const daysUntilMonday = (1 - pickupDate.getDay() + 7) % 7 || 7;
-    pickupDate.setDate(pickupDate.getDate() + daysUntilMonday);
-    pickupDate.setHours(12, 0, 0, 0);
-
-    return {
-      name,
-      phone: "000-000-0000",
-      email: "demo@example.invalid",
-      totalPrice: Number(
-        orderDrinks
-          .reduce((total, drink) => total + drink.price * drink.quantity, 0)
-          .toFixed(2),
-      ),
-      pickupDate,
-      pickupTime: "09:00",
-      location: "Ellensburg",
-      drinks: orderDrinks,
-    };
-  });
-};
+];
 
 const seedDatabase = async () => {
   try {
@@ -126,7 +132,7 @@ const seedDatabase = async () => {
 
     await Promise.all([
       Drink.insertMany(drinks),
-      Hours.insertMany(pickupLocations),
+      Location.insertMany(locations),
       Topping.create({ name: "Cream Topping", isAvailable: true }),
     ]);
 
@@ -135,11 +141,8 @@ const seedDatabase = async () => {
       throw new Error("Cannot seed example orders without drinks.");
     }
 
-    const exampleOrders = createExampleOrders(availableDrinks);
-    await Order.insertMany(exampleOrders);
-
     console.log(
-      `Seeded ${drinks.length} drinks, ${pickupLocations.length} pickup locations with weekly hours, 1 topping, and ${exampleOrders.length} example order.`,
+      `Seeded ${drinks.length} drinks, ${locations.length} locations with weekly hours, 1 topping.`,
     );
   } catch (error) {
     console.error("Failed to reset and seed the database:", error);

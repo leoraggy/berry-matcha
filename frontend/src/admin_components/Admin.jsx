@@ -6,6 +6,9 @@ import styles from "./Admin.module.css";
 import SimpleBarChart from "../components/SimpleBarChart";
 import AdminDrinkList from "./AdminDrinkList";
 import EditModal from "./EditModal";
+import DrinkCalendar from "./DrinkCalendar";
+import ToppingManager from "./ToppingManager";
+import Hours from "./Hours";
 
 const drinkRepo = new DrinkRepository();
 const emptyDrink = {
@@ -227,6 +230,8 @@ function Admin() {
     <div className={styles["admin-page"]}>
       <title>Berry Matcha | Admin</title>
       <SimpleBarChart data={drinkSales} />
+      <DrinkCalendar />
+
       <header className={styles["admin-header"]}>
         <h1>Drink Admin</h1>
         <button
@@ -236,13 +241,6 @@ function Admin() {
           onClick={startAdding}
         >
           + Add a new drink
-        </button>
-        <button
-          type="button"
-          className={styles["admin-secondary-button"]}
-          onClick={handleLogout}
-        >
-          Sign out
         </button>
       </header>
       {logoutError && (
@@ -284,6 +282,18 @@ function Admin() {
         onEdit={startEditing}
         onDelete={handleDelete}
       />
+
+      <ToppingManager />
+
+      <Hours />
+      <br />
+      <button
+        type="button"
+        className={styles["admin-secondary-button"]}
+        onClick={handleLogout}
+      >
+        Sign out
+      </button>
     </div>
   );
 }

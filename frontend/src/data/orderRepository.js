@@ -23,6 +23,10 @@ class OrderRepository {
     return this.request(API_BASE_URL);
   }
 
+  async getCalendarOrders() {
+    return this.request(`${API_BASE_URL}/calendar`);
+  }
+
   async getOrderById(id) {
     return this.request(`${API_BASE_URL}/${encodeURIComponent(id)}`);
   }

@@ -1,5 +1,3 @@
-import "/loading.gif";
-
 function Loading() {
   return (
     <img

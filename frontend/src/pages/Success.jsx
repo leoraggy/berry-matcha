@@ -4,8 +4,7 @@ import { useState, useEffect } from "react";
 import Loading from "../components/Loading";
 import Error from "../components/Error";
 import { getOrderDetails } from "../data/checkoutService";
-import { formatOrderDate } from "../data/cartService";
-
+import { formatPickupDateTime } from "../data/time";
 function Success() {
   const [searchParams] = useSearchParams();
   const sessionId = searchParams.get("session_id");
@@ -13,28 +12,29 @@ function Success() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  const fetchOrder = async (cancelled) => {
-    try {
-      setLoading(true);
-      setError(null);
-      const data = await getOrderDetails(sessionId);
-      setOrder(data.order);
-    } catch (error) {
-      if (!cancelled) {
-        setError(error.message || "Unable to retrieve your order details.");
-        console.error(error);
-      }
-    } finally {
-      if (!cancelled) {
-        setLoading(false);
-      }
-    }
-  };
-
   useEffect(() => {
     let cancelled = false;
 
-    fetchOrder(cancelled);
+    const fetchOrder = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        const data = await getOrderDetails(sessionId);
+        if (!cancelled) {
+          setOrder(data.order);
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setError(error.message || "Unable to retrieve your order details.");
+          console.error(error);
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    };
+    fetchOrder();
     return () => {
       cancelled = true;
     };
@@ -54,15 +54,17 @@ function Success() {
         <h1 className={styles.orderTitle}>Your Order is Confirmed</h1>
         <h1 className={styles.berryMatcha}>Thank you Berry Matcha!</h1>
         <p>Order #{order?._id}</p>
-        <p>Order Placed: {order.createdAt}</p>
+        <p>
+          Order Placed: {formatPickupDateTime(order.createdAt, order.createdAt)}
+        </p>
         <h2>Customer Details</h2>
         <hr />
-        <p>Name: {order.name}</p>
-        <p>Email: {order.email}</p>
-        <p>Phone Number: {order.phone}</p>
+        <p>{order.name}</p>
+        <p>{order.email}</p>
+        <p>{order.phone}</p>
         <p>
-          Pickup Date: {formatOrderDate(order.pickupDate)} at
-          {order.pickupTime}
+          Pickup Date:{" "}
+          {formatPickupDateTime(order.pickupDate, order.pickupTime)}
         </p>
         <p>Pickup Location: {order.location}</p>
         <h2>Order Summary</h2>

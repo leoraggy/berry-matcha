@@ -4,20 +4,20 @@ import FAQ from "../components/FAQ";
 import Hours from "../components/Hours";
 function About() {
   return (
-    <div className={styles["about-page"]}>
+    <div className={styles.aboutPage}>
       <title>Berry Matcha | About The Owner</title>
       <RevealOnScroll>
-        <div className={styles["owner-container"]}>
+        <div className={styles.ownerContainer}>
           <div className={styles.section}>
             <div className={styles.owner}>
               <div>
                 <h1
-                  className={`${styles["owner-text"]} ${styles["meet-owner"]}`}
+                  className={`${styles.ownerText} ${styles.meetOwner}`}
                   id="meet-owner"
                 >
                   Meet the Owner
                 </h1>
-                <p className={styles["owner-text"]}>
+                <p className={styles.ownerText}>
                   Hello my name is Crystal. I'm currently a second year in CWU,
                   majoring in Business Finance with a Economics, Entrepuership,
                   Digital Marketing minors! I didn't like store brought matchas
@@ -32,7 +32,7 @@ function About() {
             </div>
           </div>
         </div>
-        <a className={styles["read-more"]} href="#description">
+        <a className={styles.readMore} href="#description">
           <h4>Read More ▼</h4>
         </a>
       </RevealOnScroll>

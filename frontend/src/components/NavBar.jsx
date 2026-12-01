@@ -8,7 +8,7 @@ function NavBar() {
 
   return (
     <div className={styles.navWrapper}>
-      <nav className={styles["nav-bar"]}>
+      <nav className={styles.navBar}>
         <div>
           <Link to="/" className={styles.links}>
             <div className={styles.links}>
@@ -23,7 +23,7 @@ function NavBar() {
         </div>
 
         <div className={styles.desktop}>
-          <div className={styles["links-container"]}>
+          <div className={styles.linksContainer}>
             <Link to="/about" className={styles.links}>
               <div>
                 <p>About</p>

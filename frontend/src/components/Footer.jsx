@@ -9,9 +9,9 @@ function Footer() {
             src="/favicon.png"
             alt="logo"
             width={150}
-            className={styles["grid-item"]}
+            className={styles.gridItem}
           />
-          <div className={`${styles.contact} ${styles["grid-item"]}`}>
+          <div className={`${styles.contact} ${styles.gridItem}`}>
             <h3>Contact Me</h3>
             <Link to="/about">About</Link>
             <br /> <br />
@@ -19,14 +19,14 @@ function Footer() {
             <p>LinCr@cwu.edu</p>
             <p>425-757-7587</p>
           </div>
-          <div className={`${styles.hours} ${styles["grid-item"]}`}>
+          <div className={`${styles.hours} ${styles.gridItem}`}>
             <h3>Locations</h3>
             <p>1900 N. Brooklane St Apt i3</p>
             <p>Westfield Southcenter Macy's Court</p>
           </div>
         </div>
         <hr />
-        <div className={styles["bottom-footer"]}>
+        <div className={styles.bottomFooter}>
           <p>Berry Matcha · 2026</p>
           <a href="mailto:LinCr@cwu.edu">
             <img src="/email.png" alt="email" width={25} />

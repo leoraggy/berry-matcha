@@ -4,7 +4,7 @@
   height: auto;
 }
 
-.grid-container {
+.gridContainer {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem;
@@ -24,42 +24,42 @@
   color: #c9ffcd;
 }
 
-.grid-container img {
+.gridContainer img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.grid-container img:nth-child(odd) {
+.gridContainer img:nth-child(odd) {
   justify-self: end;
 }
 
-.grid-container img:nth-child(even) {
+.gridContainer img:nth-child(even) {
   justify-self: start;
 }
 
-.grid-container img:nth-child(2) {
+.gridContainer img:nth-child(2) {
   align-self: end;
 }
 
-.picture-container {
+.pictureContainer {
   background-color: #ffcacf;
   text-align: center;
   padding: 1rem 2rem;
 }
 
-.story-container {
+.storyContainer {
   display: flex;
   justify-content: space-around;
   margin: 2rem 0;
 }
 
-.story-item-1 {
+.storyItem1 {
   max-width: 400px;
   margin: auto 0;
 }
 
-.picture-container h2 {
+.pictureContainer h2 {
   color: white;
 }
 
@@ -67,15 +67,15 @@
   align-items: end;
 }
 
-.grid-container img.thai {
+.gridContainer img.thai {
   width: 60%;
 }
 
-.grid-container img.group2 {
+.gridContainer img.group2 {
   width: 90%;
 }
 
-.learn-more {
+.learnMore {
   min-height: 2.25rem;
   border: none;
   border-radius: 15px;
@@ -89,32 +89,32 @@
   text-decoration: none;
 }
 
-.learn-more:hover {
+.learnMore:hover {
   background-color: #fbb4bb;
   cursor: pointer;
 }
 
-.menu-container {
+.menuContainer {
   margin: 4rem 0;
   text-align: center;
 }
 
-.menu-container h1 {
+.menuContainer h1 {
   color: #286d2f;
 }
 
-.menu-container p {
+.menuContainer p {
   color: #b1c39f;
   font-size: larger;
 }
 
-.explore-drink {
+.exploreDrink {
   font-family: satisfyRegular;
   font-size: xxx-large;
 }
 
 @media (max-width: 800px) {
-  .story-container {
+  .storyContainer {
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -124,7 +124,7 @@
     gap: 1rem;
   }
 
-  .grid-container {
+  .gridContainer {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -133,15 +133,15 @@
     padding: 0;
   }
 
-  .grid-container img.thai {
+  .gridContainer img.thai {
     width: 80%;
   }
 
-  .grid-container img.group2 {
+  .gridContainer img.group2 {
     width: 100%;
   }
 
-  .menu-container {
+  .menuContainer {
     margin: 2rem 1rem;
   }
 }

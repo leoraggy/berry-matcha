@@ -14,15 +14,15 @@ function OrderSummary({
       {orderItems.length > 0 ? (
         <>
           {orderItems.map((item) => (
-            <div className={styles["order-item"]} key={item.cartItemId}>
+            <div className={styles.orderItem} key={item.cartItemId}>
               <div
-                className={`${styles["drink-list-flex"]} ${styles["order-item-heading"]}`}
+                className={`${styles.drinkListFlex} ${styles.orderItemHeading}`}
               >
                 <p>
                   {item.quantity} × {item.name}
                   {!item.isAvailable && " (unavailable)"}
                 </p>
-                <div className={styles["drink-list-actions"]}>
+                <div className={styles.drinkListActions}>
                   <p>
                     {item.price === null
                       ? "—"
@@ -30,7 +30,7 @@ function OrderSummary({
                   </p>
                   <button
                     type="button"
-                    className={styles["remove-drink-button"]}
+                    className={styles.removeDrinkButton}
                     disabled={
                       removingItemId === item.cartItemId || isCheckingOut
                     }
@@ -42,7 +42,7 @@ function OrderSummary({
                   </button>
                 </div>
               </div>
-              <ul className={styles["order-item-preferences"]}>
+              <ul className={styles.orderItemPreferences}>
                 <li>{item.sugar} sugar</li>
                 <li>{item.ice} ice</li>
                 {item.toppings?.map((topping) => (
@@ -54,14 +54,14 @@ function OrderSummary({
               </ul>
             </div>
           ))}
-          <p className={styles["order-summary-total"]}>
+          <p className={styles.orderSummaryTotal}>
             Total <strong>${totalPrice.toFixed(2)}</strong>
           </p>
-          <div className={styles["order-button-container"]}>
+          <div className={styles.orderButtonContainer}>
             {checkoutError && <p role="alert">{checkoutError}</p>}
             <button
               type="submit"
-              className={styles["order-button"]}
+              className={styles.orderButton}
               disabled={
                 orderItems.length === 0 ||
                 hasUnavailableItems ||

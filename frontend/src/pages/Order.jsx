@@ -238,16 +238,16 @@ function Order() {
   );
 
   return (
-    <div className={styles["order-page"]}>
+    <div className={styles.orderPage}>
       <title>Berry Matcha | Order</title>
-      <div className={styles["order-container"]}>
+      <div className={styles.orderContainer}>
         <div
-          className={`${styles["order-section"]} ${styles["big-order-section"]}`}
+          className={`${styles.orderSection} ${styles.bigOrderSection}`}
         >
           <h1 className={styles.orderHeader}>Place Order</h1>
-          <form className={styles["order-form"]} onSubmit={handleSubmit}>
-            <div className={styles["order-section"]}>
-              <div className={styles["customer-fields"]}>
+          <form className={styles.orderForm} onSubmit={handleSubmit}>
+            <div className={styles.orderSection}>
+              <div className={styles.customerFields}>
                 <label>
                   Name
                   <input type="text" name="name" required />
@@ -263,8 +263,8 @@ function Order() {
               </div>
             </div>
 
-            <div className={styles["order-section"]}>
-              <div className={styles["order-section-heading"]}>
+            <div className={styles.orderSection}>
+              <div className={styles.orderSectionHeading}>
                 <div>
                   <h2>Pickup details</h2>
                   <p>
@@ -273,7 +273,7 @@ function Order() {
                   </p>
                 </div>
               </div>
-              <div className={styles["pickup-fields"]}>
+              <div className={styles.pickupFields}>
                 <label>
                   Pickup location
                   <select
@@ -361,8 +361,8 @@ function Order() {
               </div>
             </div>
 
-            <div className={styles["order-section"]}>
-              <div className={styles["order-section-heading"]}>
+            <div className={styles.orderSection}>
+              <div className={styles.orderSectionHeading}>
                 <div>
                   <h2>Order Summary</h2>
                   <p>
@@ -370,7 +370,7 @@ function Order() {
                     <Link to="/menu">Browse the menu</Link>
                   </p>
                 </div>
-                <span className={styles["drink-limit"]}>
+                <span className={styles.drinkLimit}>
                   {cart.totalQuantity} / 5
                 </span>
               </div>

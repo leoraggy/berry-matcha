@@ -35,15 +35,15 @@ function EditModal({
 
   return (
     <div
-      className={styles["admin-modal-backdrop"]}
+      className={styles.adminModalBackdrop}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !saving) {
           onClose();
         }
       }}
     >
-      <div className={styles["admin-modal"]} role="dialog">
-        <div className={styles["admin-modal-heading"]}>
+      <div className={styles.adminModal} role="dialog">
+        <div className={styles.adminModalHeading}>
           <div>
             <h2 id="admin-modal-title">
               {editingId ? "Edit drink" : "Add a new drink"}
@@ -51,14 +51,14 @@ function EditModal({
           </div>
           <button
             type="button"
-            className={styles["admin-modal-close"]}
+            className={styles.adminModalClose}
             onClick={onClose}
             disabled={saving}
           >
             ×
           </button>
         </div>
-        <form className={styles["admin-drink-form"]} onSubmit={onSubmit}>
+        <form className={styles.adminDrinkForm} onSubmit={onSubmit}>
           <label>
             Drink name
             <input
@@ -93,7 +93,7 @@ function EditModal({
               <option value="Tea">Tea</option>
             </select>
           </label>
-          <label className={styles["admin-field-wide"]}>
+          <label className={styles.adminFieldWide}>
             Description
             <textarea
               name="description"
@@ -113,13 +113,13 @@ function EditModal({
             <span>PNG, JPG, WebP, or GIF; maximum 5 MB.</span>
             {(imagePreview || formData.imageLink) && (
               <img
-                className={styles["admin-image-preview"]}
+                className={styles.adminImagePreview}
                 src={imagePreview || formData.imageLink}
                 alt="Drink preview"
               />
             )}
           </label>
-          <label className={styles["admin-field-wide"]}>
+          <label className={styles.adminFieldWide}>
             Allergens
             <input
               name="allergens"
@@ -127,7 +127,7 @@ function EditModal({
               onChange={onChange}
             />
           </label>
-          <label className={styles["admin-availability"]}>
+          <label className={styles.adminAvailability}>
             <input
               name="isAvailable"
               type="checkbox"
@@ -137,11 +137,11 @@ function EditModal({
             Available to order
           </label>
           <div
-            className={`${styles["admin-form-actions"]} ${styles["admin-field-wide"]}`}
+            className={`${styles.adminFormActions} ${styles.adminFieldWide}`}
           >
             <button
               type="submit"
-              className={styles["admin-primary-button"]}
+              className={styles.adminPrimaryButton}
               disabled={saving}
             >
               {saving
@@ -155,7 +155,7 @@ function EditModal({
             {editingId && (
               <button
                 type="button"
-                className={styles["admin-secondary-button"]}
+                className={styles.adminSecondaryButton}
                 onClick={onClose}
                 disabled={saving}
               >
@@ -164,7 +164,7 @@ function EditModal({
             )}
           </div>
           {message && (
-            <p className={styles["admin-message"]} role="status">
+            <p className={styles.adminMessage} role="status">
               {message}
             </p>
           )}

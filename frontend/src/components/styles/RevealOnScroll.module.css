@@ -1,4 +1,4 @@
-.scroll-reveal {
+.scrollReveal {
   opacity: 0;
   transform: translateY(24px);
   transition:
@@ -6,13 +6,13 @@
     transform 600ms ease;
 }
 
-.scroll-reveal.is-visible {
+.scrollReveal.isVisible {
   opacity: 1;
   transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-reveal {
+  .scrollReveal {
     transition: none;
     transform: none;
   }

@@ -3,11 +3,11 @@ import styles from "./styles/SimpleBarChart.module.css";
 
 const SimpleBarChart = ({ data }) => {
   return (
-    <div className={styles["sales-chart-section"]}>
+    <div className={styles.salesChartSection}>
       <h2>Drinks sold</h2>
       {data.length ? (
         <BarChart
-          className={styles["sales-chart"]}
+          className={styles.salesChart}
           style={{
             height: Math.max(260, data.length * 52),
           }}

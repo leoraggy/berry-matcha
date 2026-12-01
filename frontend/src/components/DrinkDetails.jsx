@@ -37,33 +37,33 @@ function DrinkDetails({ drink, toppings }) {
   const { name, price, category, imageLink, description } = drink;
 
   return (
-    <div className={styles["drink-details-page"]}>
-      <div className={styles["drink-details-breadcrumb"]}>
+    <div className={styles.drinkDetailsPage}>
+      <div className={styles.drinkDetailsBreadcrumb}>
         <Link to="/menu">Menu</Link>
         <span aria-hidden="true">/</span>
         <span>{name}</span>
       </div>
 
-      <div className={styles["drink-details-hero"]}>
-        <div className={styles["drink-details-image-wrap"]}>
+      <div className={styles.drinkDetailsHero}>
+        <div className={styles.drinkDetailsImageWrap}>
           <img
-            className={styles["drink-details-image"]}
+            className={styles.drinkDetailsImage}
             src={imageLink || "/boba.jpg"}
             alt={name}
           />
         </div>
 
-        <div className={styles["drink-details-copy"]}>
-          <span className={styles["drink-details-eyebrow"]}>
+        <div className={styles.drinkDetailsCopy}>
+          <span className={styles.drinkDetailsEyebrow}>
             {category || "Berry Matcha favorite"}
           </span>
           <h1>{name}</h1>
-          <p className={styles["drink-details-intro"]}>{description}</p>
-          <div className={styles["drink-details-purchase"]}>
-            <div className={styles["drink-details-price"]}>
+          <p className={styles.drinkDetailsIntro}>{description}</p>
+          <div className={styles.drinkDetailsPurchase}>
+            <div className={styles.drinkDetailsPrice}>
               <strong>${Number(price).toFixed(2)}</strong>
             </div>
-            <div className={styles["drink-details-options"]}>
+            <div className={styles.drinkDetailsOptions}>
               <label>
                 Quantity
                 <select
@@ -100,7 +100,7 @@ function DrinkDetails({ drink, toppings }) {
                 </select>
               </label>
               {toppings.length > 0 && (
-                <fieldset className={styles["drink-details-toppings"]}>
+                <fieldset className={styles.drinkDetailsToppings}>
                   <legend>Add toppings</legend>
                   {toppings.map((topping) => (
                     <label key={topping._id}>
@@ -127,7 +127,7 @@ function DrinkDetails({ drink, toppings }) {
                 </fieldset>
               )}
               <button
-                className={styles["drink-details-button"]}
+                className={styles.drinkDetailsButton}
                 type="button"
                 onClick={handleAddToCart}
                 disabled={isAdding || !drink.isAvailable}
@@ -137,12 +137,12 @@ function DrinkDetails({ drink, toppings }) {
             </div>
           </div>
           {cartError && (
-            <p className={styles["drink-details-cart-error"]} role="alert">
+            <p className={styles.drinkDetailsCartError} role="alert">
               {cartError}
             </p>
           )}
           {cartMessage && (
-            <p className={styles["drink-details-cart-message"]} role="status">
+            <p className={styles.drinkDetailsCartMessage} role="status">
               {cartMessage}{" "}
               <button type="button" onClick={() => navigate("/order")}>
                 View cart

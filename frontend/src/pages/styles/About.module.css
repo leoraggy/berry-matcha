@@ -1,4 +1,4 @@
-.about-page .owner-container {
+.aboutPage .ownerContainer {
   position: relative;
   margin: 0;
   background-color: #fed9e9;
@@ -17,16 +17,16 @@
   gap: 0 3rem;
 }
 
-.owner-text {
+.ownerText {
   color: rgb(121, 98, 102);
 }
 
-.about-page .meet-owner {
+.aboutPage .meetOwner {
   font-family: satisfyRegular;
   font-size: xxx-large;
 }
 
-.about-page span {
+.aboutPage span {
   font-weight: bold;
 }
 
@@ -38,7 +38,7 @@
   scroll-margin-top: 1rem;
 }
 
-.read-more {
+.readMore {
   display: block;
   text-align: center;
   text-decoration: none;
@@ -48,7 +48,7 @@
   background-color: #fed9e9;
 }
 
-.read-more:hover {
+.readMore:hover {
   color: white;
 }
 
@@ -71,7 +71,7 @@
   .section h2 {
     text-align: center;
   }
-  .about-page {
+  .aboutPage {
     padding: -16px;
   }
 
@@ -79,7 +79,7 @@
     margin: 1rem 2rem;
   }
 
-  .owner-container {
+  .ownerContainer {
     padding-top: 0;
   }
 }

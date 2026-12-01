@@ -11,48 +11,48 @@ function AdminDrinkList({ drinks, drinkSales, deletingId, onEdit, onDelete }) {
     );
 
     return (
-      <div className={styles["admin-menu-section"]} key={category}>
-        <div className={styles["line-container"]}>
-          <span className={styles["line-text"]}>{category}</span>
+      <div className={styles.adminMenuSection} key={category}>
+        <div className={styles.lineContainer}>
+          <span className={styles.lineText}>{category}</span>
         </div>
         {categoryDrinks.length > 0 ? (
-          <div className={styles["admin-drink-list"]}>
+          <div className={styles.adminDrinkList}>
             {categoryDrinks.map((drink) => (
               <article
-                className={`${styles["admin-drink-card"]}${drink.isAvailable === false ? ` ${styles["is-unavailable"]}` : ""}`}
+                className={`${styles.adminDrinkCard}${drink.isAvailable === false ? ` ${styles.isUnavailable}` : ""}`}
                 key={drink._id}
               >
                 {drink.imageLink ? (
                   <img src={drink.imageLink} alt={drink.name} />
                 ) : (
-                  <div className={styles["admin-image-placeholder"]}>
+                  <div className={styles.adminImagePlaceholder}>
                     Berry Matcha
                   </div>
                 )}
-                <div className={styles["admin-drink-card-content"]}>
-                  <div className={styles["admin-drink-card-title"]}>
+                <div className={styles.adminDrinkCardContent}>
+                  <div className={styles.adminDrinkCardTitle}>
                     <h3>{drink.name}</h3>
                     <span>${Number(drink.price).toFixed(2)}</span>
                   </div>
-                  <p className={styles["admin-drink-status"]}>
+                  <p className={styles.adminDrinkStatus}>
                     {drink.isAvailable === false ? "Unavailable" : "Available"}
                   </p>
-                  <p className={styles["admin-drink-sales"]}>
+                  <p className={styles.adminDrinkSales}>
                     {drinkSales.find((sale) => sale._id === drink._id)
                       ?.quantitySold ?? 0}{" "}
                     sold
                   </p>
-                  <div className={styles["admin-button-panel"]}>
+                  <div className={styles.adminButtonPanel}>
                     <button
                       type="button"
-                      className={styles["admin-edit-button"]}
+                      className={styles.adminEditButton}
                       onClick={() => onEdit(drink)}
                     >
                       Edit
                     </button>
                     <button
                       type="button"
-                      className={styles["admin-delete-button"]}
+                      className={styles.adminDeleteButton}
                       onClick={() => onDelete(drink)}
                       disabled={deletingId !== null}
                     >
@@ -64,7 +64,7 @@ function AdminDrinkList({ drinks, drinkSales, deletingId, onEdit, onDelete }) {
             ))}
           </div>
         ) : (
-          <p className={styles["admin-empty"]}>
+          <p className={styles.adminEmpty}>
             No drinks in this category yet.
           </p>
         )}

@@ -9,7 +9,7 @@
   margin: 0;
 }
 
-.bottom-footer {
+.bottomFooter {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -44,7 +44,7 @@
     grid-area: 2 / 2;
   }
 
-  .grid-item {
+  .gridItem {
     display: block;
     margin: auto;
     justify-content: center;

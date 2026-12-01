@@ -1,11 +1,11 @@
-.drink-details-page {
+.drinkDetailsPage {
   max-width: 1120px;
   margin: 0 auto;
   padding: 2rem 1.5rem 5rem;
   color: #345b35;
 }
 
-.drink-details-breadcrumb {
+.drinkDetailsBreadcrumb {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -15,16 +15,16 @@
   font-size: 0.9rem;
 }
 
-.drink-details-breadcrumb a {
+.drinkDetailsBreadcrumb a {
   color: #52764c;
   text-decoration: none;
 }
 
-.drink-details-breadcrumb a:hover {
+.drinkDetailsBreadcrumb a:hover {
   text-decoration: underline;
 }
 
-.drink-details-hero {
+.drinkDetailsHero {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
   align-items: stretch;
@@ -42,7 +42,7 @@
   box-shadow: 0 24px 70px rgba(52, 91, 53, 0.09);
 }
 
-.drink-details-image-wrap {
+.drinkDetailsImageWrap {
   position: relative;
   min-height: 340px;
   overflow: hidden;
@@ -50,7 +50,7 @@
   background: #e7eadb;
 }
 
-.drink-details-image {
+.drinkDetailsImage {
   display: block;
   width: 100%;
   height: 100%;
@@ -59,11 +59,11 @@
   transition: transform 500ms ease;
 }
 
-.drink-details-image-wrap:hover .drink-details-image {
+.drinkDetailsImageWrap:hover .drinkDetailsImage {
   transform: scale(1.035);
 }
 
-.drink-details-image-label {
+.drinkDetailsImageLabel {
   position: absolute;
   right: 1rem;
   bottom: 1rem;
@@ -79,13 +79,13 @@
   backdrop-filter: blur(8px);
 }
 
-.drink-details-copy {
+.drinkDetailsCopy {
   display: flex;
   flex-direction: column;
   padding: 0.5rem 0;
 }
 
-.drink-details-eyebrow {
+.drinkDetailsEyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -96,8 +96,8 @@
   text-transform: uppercase;
 }
 
-.drink-details-copy h1,
-.drink-details-status h1 {
+.drinkDetailsCopy h1,
+.drinkDetailsStatus h1 {
   margin: 0.8rem 0 1rem;
   color: #315734;
   font-family: Georgia, "Times New Roman", serif;
@@ -106,14 +106,14 @@
   line-height: 1.05;
 }
 
-.drink-details-intro {
+.drinkDetailsIntro {
   max-width: 34rem;
   color: #66745f;
   font-size: 1.05rem;
   line-height: 1.8;
 }
 
-.drink-details-price {
+.drinkDetailsPrice {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -121,12 +121,12 @@
   color: #71806b;
 }
 
-.drink-details-price strong {
+.drinkDetailsPrice strong {
   color: #345b35;
   font-size: 1.75rem;
 }
 
-.drink-details-purchase {
+.drinkDetailsPurchase {
   display: grid;
   gap: 1rem;
   margin-top: auto;
@@ -134,13 +134,13 @@
   border-top: 1px solid #dfe3d3;
 }
 
-.drink-details-options {
+.drinkDetailsOptions {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.85rem;
 }
 
-.drink-details-options label {
+.drinkDetailsOptions label {
   display: grid;
   gap: 0.35rem;
   color: #526553;
@@ -148,7 +148,7 @@
   font-weight: 600;
 }
 
-.drink-details-options select {
+.drinkDetailsOptions select {
   min-width: 0;
   min-height: 2.75rem;
   padding: 0.55rem 0.7rem;
@@ -159,7 +159,7 @@
   font: inherit;
 }
 
-.drink-details-button {
+.drinkDetailsButton {
   display: inline-flex;
   min-height: 3rem;
   align-items: center;
@@ -178,7 +178,7 @@
   cursor: pointer;
 }
 
-.drink-details-toppings {
+.drinkDetailsToppings {
   display: grid;
   grid-column: 1 / -1;
   gap: 0.6rem;
@@ -187,54 +187,54 @@
   border: 1px solid #d6dfd2;
 }
 
-.drink-details-toppings legend {
+.drinkDetailsToppings legend {
   padding: 0 0.3rem;
   color: #526553;
   font-size: 0.88rem;
   font-weight: 600;
 }
 
-.drink-details-toppings label {
+.drinkDetailsToppings label {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   font-weight: 400;
 }
 
-.drink-details-toppings input {
+.drinkDetailsToppings input {
   accent-color: #345b35;
 }
 
-.drink-details-options .drink-details-button {
+.drinkDetailsOptions .drinkDetailsButton {
   grid-column: 1 / -1;
 }
 
-.drink-details-button:hover {
+.drinkDetailsButton:hover {
   transform: translateY(-2px);
   background: #274a2b;
 }
 
-.drink-details-button:disabled {
+.drinkDetailsButton:disabled {
   background: #84917e;
   cursor: wait;
   transform: none;
 }
 
-.drink-details-cart-error,
-.drink-details-cart-message {
+.drinkDetailsCartError,
+.drinkDetailsCartMessage {
   margin: 0.75rem 0 0;
   font-size: 0.92rem;
 }
 
-.drink-details-cart-error {
+.drinkDetailsCartError {
   color: #9c3d4d;
 }
 
-.drink-details-cart-message {
+.drinkDetailsCartMessage {
   color: #345b35;
 }
 
-.drink-details-cart-message button {
+.drinkDetailsCartMessage button {
   padding: 0;
   border: 0;
   background: none;
@@ -245,34 +245,34 @@
   cursor: pointer;
 }
 
-.drink-details-button:focus-visible,
-.drink-details-link:focus-visible,
-.drink-details-breadcrumb a:focus-visible {
+.drinkDetailsButton:focus-visible,
+.drinkDetailsLink:focus-visible,
+.drinkDetailsBreadcrumb a:focus-visible {
   outline: 3px solid #d89aa5;
   outline-offset: 3px;
 }
 
-.drink-details-note {
+.drinkDetailsNote {
   margin: 0.9rem 0 1.5rem;
   color: #7d8975;
   font-size: 0.88rem;
 }
 
-.drink-details-info {
+.drinkDetailsInfo {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
   margin-top: 1.5rem;
 }
 
-.drink-details-info-card {
+.drinkDetailsInfoCard {
   padding: 1.6rem 1.75rem;
   border: 1px solid #eee8e2;
   border-radius: 1.4rem;
   background: #fffdfb;
 }
 
-.drink-details-info-icon {
+.drinkDetailsInfoIcon {
   display: inline-grid;
   width: 2.5rem;
   height: 2.5rem;
@@ -283,7 +283,7 @@
   font-size: 1.2rem;
 }
 
-.drink-details-info-card h2 {
+.drinkDetailsInfoCard h2 {
   margin: 1rem 0 0.45rem;
   color: #345b35;
   font-family: Georgia, "Times New Roman", serif;
@@ -291,14 +291,14 @@
   font-weight: 500;
 }
 
-.drink-details-info-card p {
+.drinkDetailsInfoCard p {
   margin: 0;
   color: #71806b;
   line-height: 1.7;
   white-space: pre-line;
 }
 
-.drink-details-status {
+.drinkDetailsStatus {
   display: flex;
   min-height: 55vh;
   flex-direction: column;
@@ -310,20 +310,20 @@
   text-align: center;
 }
 
-.drink-details-status p {
+.drinkDetailsStatus p {
   max-width: 32rem;
   line-height: 1.7;
 }
 
-.drink-details-status h1 {
+.drinkDetailsStatus h1 {
   font-size: clamp(2rem, 5vw, 3.25rem);
 }
 
-.drink-details-error .drink-details-eyebrow {
+.drinkDetailsError .drinkDetailsEyebrow {
   color: #9c6570;
 }
 
-.drink-details-actions {
+.drinkDetailsActions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -331,7 +331,7 @@
   margin-top: 0.75rem;
 }
 
-.drink-details-link {
+.drinkDetailsLink {
   display: inline-flex;
   min-height: 3rem;
   align-items: center;
@@ -342,33 +342,33 @@
 }
 
 @media (max-width: 700px) {
-  .drink-details-page {
+  .drinkDetailsPage {
     padding: 1.25rem 1rem 3rem;
   }
 
-  .drink-details-hero {
+  .drinkDetailsHero {
     grid-template-columns: 1fr;
     gap: 1.75rem;
     border-radius: 1.5rem;
   }
 
-  .drink-details-copy {
+  .drinkDetailsCopy {
     min-height: 300px;
   }
 
-  .drink-details-image-wrap,
-  .drink-details-image {
+  .drinkDetailsImageWrap,
+  .drinkDetailsImage {
     min-height: 260px;
   }
 
-  .drink-details-info {
+  .drinkDetailsInfo {
     grid-template-columns: 1fr;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .drink-details-image,
-  .drink-details-button {
+  .drinkDetailsImage,
+  .drinkDetailsButton {
     transition: none;
   }
 }

@@ -15,26 +15,26 @@ function Home() {
           />
         </picture>
       </RevealOnScroll>
-      <RevealOnScroll className={styles["story-container"]}>
-        <div className={styles["story-item-1"]}>
+      <RevealOnScroll className={styles.storyContainer}>
+        <div className={styles.storyItem1}>
           <h1>My Story</h1>
           <p>
             A small student run matcha business specializing in fresh,
             handcrafted flavored matcha drinks made with high quality
             ingredients but make it affordable.
           </p>
-          <Link className={styles["learn-more"]} to={`/about`}>
+          <Link className={styles.learnMore} to={`/about`}>
             Learn More
           </Link>
         </div>
         <img src="/whisk.JPG" alt="" width={250} />
       </RevealOnScroll>
 
-      <RevealOnScroll className={styles["picture-container"]}>
+      <RevealOnScroll className={styles.pictureContainer}>
         <h2>
           Join us in our Berry Matcha journey by following our social media!
         </h2>
-        <div className={styles["grid-container"]}>
+        <div className={styles.gridContainer}>
           <img src="/group1.JPG" alt="" />
           <img
             src="/lineofmatcha.JPG"
@@ -52,15 +52,15 @@ function Home() {
           </a>
         </h1>
       </RevealOnScroll>
-      <RevealOnScroll className={styles["menu-container"]}>
-        <h1 id="explore-drink" className={styles["explore-drink"]}>
+      <RevealOnScroll className={styles.menuContainer}>
+        <h1 id="explore-drink" className={styles.exploreDrink}>
           Explore the drinks!
         </h1>
         <p>
           Fresh matcha drinks made to order. Matcha are high quality. Different
           kinds of matcha powder sourced from Japan.
         </p>
-        <Link className={styles["learn-more"]} to={`/menu`}>
+        <Link className={styles.learnMore} to={`/menu`}>
           Explore Menu
         </Link>
       </RevealOnScroll>

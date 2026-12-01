@@ -227,17 +227,17 @@ function Admin() {
   }
 
   return (
-    <div className={styles["admin-page"]}>
+    <div className={styles.adminPage}>
       <title>Berry Matcha | Admin</title>
       <SimpleBarChart data={drinkSales} />
       <DrinkCalendar />
 
-      <header className={styles["admin-header"]}>
+      <header className={styles.adminHeader}>
         <h1>Drink Admin</h1>
         <button
           ref={addDrinkButton}
           type="button"
-          className={`${styles["admin-primary-button"]} ${styles["admin-add-button"]}`}
+          className={`${styles.adminPrimaryButton} ${styles.adminAddButton}`}
           onClick={startAdding}
         >
           + Add a new drink
@@ -245,7 +245,7 @@ function Admin() {
       </header>
       {logoutError && (
         <p
-          className={`${styles["admin-action-message"]} ${styles["is-error"]}`}
+          className={`${styles.adminActionMessage} ${styles.isError}`}
           role="alert"
         >
           {logoutError}
@@ -253,7 +253,7 @@ function Admin() {
       )}
       {deleteMessage && (
         <p
-          className={`${styles["admin-action-message"]}${deleteMessage.isError ? ` ${styles["is-error"]}` : ""}`}
+          className={`${styles.adminActionMessage}${deleteMessage.isError ? ` ${styles.isError}` : ""}`}
           role={deleteMessage.isError ? "alert" : "status"}
         >
           {deleteMessage.text}
@@ -289,7 +289,7 @@ function Admin() {
       <br />
       <button
         type="button"
-        className={styles["admin-secondary-button"]}
+        className={styles.adminSecondaryButton}
         onClick={handleLogout}
       >
         Sign out

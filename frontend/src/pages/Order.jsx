@@ -51,9 +51,7 @@ const getPickupTimeOptions = (dateValue, location, now) => {
     const [closeHour, closeMinute] = interval.close.split(":").map(Number);
     const start = openHour * 60 + openMinute;
     const end =
-      interval.close === "24:00"
-        ? 24 * 60
-        : closeHour * 60 + closeMinute;
+      interval.close === "24:00" ? 24 * 60 : closeHour * 60 + closeMinute;
     for (let time = start; time < end; time += 30) {
       if (isToday && time <= currentMinutes) {
         continue;
@@ -64,9 +62,18 @@ const getPickupTimeOptions = (dateValue, location, now) => {
       const minute = String(time % 60).padStart(2, "0");
       const meridiem = hour24 < 12 ? "AM" : "PM";
       const value = `${String(hour24).padStart(2, "0")}:${minute}`;
-      if ((time - start) % 30 === 0) {
-        options.push({ value, label: `${hour12}:${minute} ${meridiem}` });
-      }
+      options.push({ value, label: `${hour12}:${minute} ${meridiem}` });
+    }
+
+    if (end < 24 * 60 && (!isToday || end > currentMinutes)) {
+      const hour24 = Math.floor(end / 60);
+      const minute = String(end % 60).padStart(2, "0");
+      const hour12 = hour24 % 12 || 12;
+      const meridiem = hour24 < 12 ? "AM" : "PM";
+      options.push({
+        value: `${String(hour24).padStart(2, "0")}:${minute}`,
+        label: `${hour12}:${minute} ${meridiem}`,
+      });
     }
   }
 
@@ -187,6 +194,10 @@ function Order() {
     if (isCheckingOut || orderItems.length === 0) {
       return;
     }
+    if (!selectedLocation?.address) {
+      setCheckoutError("Select a pickup location with a valid address.");
+      return;
+    }
 
     const submittedFields = new FormData(event.currentTarget);
     const order = {
@@ -196,6 +207,7 @@ function Order() {
       pickupDate: formData.pickupDate,
       pickupTime: formData.pickupTime,
       location: formData.location,
+      locationAddress: selectedLocation.address,
     };
 
     setCheckoutError(null);

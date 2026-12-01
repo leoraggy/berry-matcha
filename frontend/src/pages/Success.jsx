@@ -63,10 +63,10 @@ function Success() {
         <p>{order.email}</p>
         <p>{order.phone}</p>
         <p>
-          Pickup Date:{" "}
-          {formatPickupDateTime(order.pickupDate, order.pickupTime)}
+          Pickup: {formatPickupDateTime(order.pickupDate, order.pickupTime)} at{" "}
+          {order.location}
         </p>
-        <p>Pickup Location: {order.location}</p>
+        {order.locationAddress && <p>{order.locationAddress}</p>}
         <h2>Order Summary</h2>
         <hr />
         {order.drinks.map((drink, index) => (

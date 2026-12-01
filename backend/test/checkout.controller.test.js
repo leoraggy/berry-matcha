@@ -59,6 +59,7 @@ describe("checkout controller", () => {
       pickupDate: new Date("2026-01-02T00:00:00.000Z"),
       pickupTime: "10:00",
       location: "Ellensburg",
+      locationAddress: "123 Main Street, Ellensburg, WA",
       drinks: [
         {
           drinkId: { toString: () => "drink-1" },
@@ -104,6 +105,7 @@ describe("checkout controller", () => {
         pickupDate: order.pickupDate,
         pickupTime: "10:00",
         location: "Ellensburg",
+        locationAddress: "123 Main Street, Ellensburg, WA",
         drinks: [
           {
             drinkId: "drink-1",

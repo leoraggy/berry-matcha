@@ -135,6 +135,7 @@ export const postCheckout = async (req, res) => {
       phone: phone.trim(),
       email: email.trim(),
       location: location.trim(),
+      locationAddress: pickupLocation.address,
       totalPrice: orderDrinks.reduce(
         (total, drink) => total + drink.price * drink.quantity,
         0,
@@ -254,6 +255,7 @@ export const getOrderDetails = async (req, res) => {
         pickupDate: order.pickupDate,
         pickupTime: order.pickupTime,
         location: order.location,
+        locationAddress: order.locationAddress,
         drinks: order.drinks.map((drink) => ({
           drinkId: drink.drinkId.toString(),
           name: drink.name,
@@ -411,8 +413,8 @@ const isAvailablePickupSlot = (dateValue, timeValue, location) => {
 
     return (
       requestedMinutes >= start &&
-      requestedMinutes < end &&
-      (requestedMinutes - start) % 30 === 0
+      requestedMinutes <= end &&
+      ((requestedMinutes - start) % 30 === 0 || requestedMinutes === end)
     );
   });
 };

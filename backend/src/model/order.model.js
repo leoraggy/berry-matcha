@@ -42,6 +42,9 @@ const orderSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    locationAddress: {
+      type: String,
+    },
     drinks: {
       type: [orderDrinkSchema],
       required: true,

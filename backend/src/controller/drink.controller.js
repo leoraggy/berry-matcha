@@ -1,5 +1,5 @@
-import Drink from "../model/drink.js";
-import Order from "../model/order.js";
+import Drink from "../model/drink.model.js";
+import Order from "../model/order.model.js";
 
 export const getDrinkSales = async (req, res) => {
   try {
@@ -62,7 +62,7 @@ export const getDrinkById = async (req, res) => {
   try {
     const drink = await Drink.findById(req.params.id);
     if (!drink) {
-      res.status(404).json({ message: "Drink not found." });
+      return res.status(404).json({ message: "Drink not found." });
     }
     res.json(drink);
   } catch (error) {

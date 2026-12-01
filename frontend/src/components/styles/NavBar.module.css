@@ -3,7 +3,7 @@
   z-index: 10;
 }
 
-.nav-bar {
+.navBar {
   position: relative;
   display: flex;
   align-items: center;
@@ -13,22 +13,22 @@
   padding: 0.5rem clamp(0.75rem, 3vw, 1.5rem);
   font-size: large;
   box-shadow: 0 16px 10px -2px rgba(103, 99, 99, 0.157);
-  font-family: myFont;
+  font-family: satisfyRegular;
   font-size: x-large;
   z-index: 1;
 }
 
-.links-container {
+.linksContainer {
   display: flex;
   align-items: center;
   gap: 0 clamp(0.75rem, 3vw, 1.875rem);
 }
 
-.links-container p {
+.linksContainer p {
   margin: 0;
 }
 
-.links-div {
+.linksDiv {
   color: white;
   text-decoration: none;
   font-weight: bold;
@@ -56,20 +56,20 @@
   color: #b1c39f;
 }
 
-.image-container {
+.imageContainer {
   border: 1px solid black;
   width: 100px;
   height: 100px;
 }
 
-.image-container::before {
+.imageContainer::before {
   content: url("/cart.png");
   position: absolute;
   transition: opacity 0.3s ease-in-out;
   object-fit: fill;
 }
 
-.image-container:hover::before {
+.imageContainer:hover::before {
   content: url("/carthover.png");
   object-fit: fill;
 }
@@ -82,16 +82,16 @@
   transform: scale(1.25);
 }
 
-.nav-bar > div:first-child {
+.navBar > div:first-child {
   flex: 0 0 auto;
 }
 
-.nav-bar img {
+.navBar img {
   display: block;
   height: auto;
 }
 
-.links-container img {
+.linksContainer img {
   width: 50px;
 }
 

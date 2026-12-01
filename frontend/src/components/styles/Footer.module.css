@@ -9,7 +9,7 @@
   margin: 0;
 }
 
-.bottom-footer {
+.bottomFooter {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -24,7 +24,6 @@
 .container {
   display: flex;
   flex-direction: column;
-  margin-left: 10%;
 }
 
 @media (min-width: 800px) {
@@ -45,7 +44,7 @@
     grid-area: 2 / 2;
   }
 
-  .grid-item {
+  .gridItem {
     display: block;
     margin: auto;
     justify-content: center;
@@ -55,5 +54,11 @@
   .hours {
     align-self: start;
     margin: 0 auto;
+  }
+}
+
+@media (max-width: 800px) {
+  .footer {
+    padding-left: 10%;
   }
 }

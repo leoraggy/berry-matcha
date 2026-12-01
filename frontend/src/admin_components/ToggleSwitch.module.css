@@ -1,0 +1,64 @@
+.container {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.label {
+  font-size: 14px;
+  user-select: none;
+}
+
+.track {
+  width: 48px;
+  height: 26px;
+  background-color: #ccc;
+  border-radius: 999px;
+  border: none;
+  padding: 3px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.withLabel {
+  position: relative;
+}
+
+.switchText {
+  position: absolute;
+  left: 10px;
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.withLabel:not(.checked) .switchText {
+  right: 10px;
+  left: auto;
+}
+
+.track:focus-visible {
+  outline: 2px solid #a5b795;
+  outline-offset: 2px;
+}
+
+.checked {
+  background-color: #a5b795;
+}
+
+.thumb {
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.checked .thumb {
+  transform: translateX(22px);
+}

@@ -31,7 +31,7 @@ function RevealOnScroll({ children, className = "" }) {
   return (
     <div
       ref={elementRef}
-      className={`${styles["scroll-reveal"]}${isVisible ? ` ${styles["is-visible"]}` : ""}${className ? ` ${className}` : ""}`}
+      className={`${styles.scrollReveal}${isVisible ? ` ${styles.isVisible}` : ""}${className ? ` ${className}` : ""}`}
     >
       {children}
     </div>

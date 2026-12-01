@@ -2,13 +2,13 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import About from "./pages/About";
 import Home from "./pages/Home";
 import Menu from "./pages/Menu";
+import MenuItem from "./pages/MenuItem";
 import Order from "./pages/Order";
-import Admin from "./admin_components/Admin";
-import DrinkDetails from "./components/DrinkDetails";
+import AdminRoute from "./admin_components/AdminRoute";
 import NotFound from "./pages/NotFound";
 import Layout from "./components/Layout";
 import Loading from "./components/Loading";
-
+import Success from "./pages/Success";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -28,7 +28,7 @@ const router = createBrowserRouter([
       },
       {
         path: "/menu/:id",
-        element: <DrinkDetails />,
+        element: <MenuItem />,
       },
       {
         path: "/order",
@@ -36,11 +36,15 @@ const router = createBrowserRouter([
       },
       {
         path: "/admin",
-        element: <Admin />,
+        element: <AdminRoute />,
       },
       {
         path: "/loading",
         element: <Loading />,
+      },
+      {
+        path: "success",
+        element: <Success />,
       },
       {
         path: "*",

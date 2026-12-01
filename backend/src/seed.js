@@ -1,9 +1,8 @@
 import dotenv from "dotenv";
 import mongoose from "mongoose";
-import Drink from "./model/drink.js";
-import Hours from "./model/hours.js";
-import Order from "./model/order.js";
-
+import Drink from "./model/drink.model.js";
+import Location from "./model/location.model.js";
+import Topping from "./model/topping.model.js";
 dotenv.config();
 
 const drinks = [
@@ -57,104 +56,84 @@ const drinks = [
   },
 ];
 
-const hours = [
-  { dayOfTheWeek: "Mon", hours: "9:00am - 10:00am, 4:00pm - 5:00pm" },
-  { dayOfTheWeek: "Tues", hours: "10:00am - 5:00pm" },
-  { dayOfTheWeek: "Wed", hours: "9:00am - 11:00am, 4:00pm - 5:00pm" },
-  { dayOfTheWeek: "Thu", hours: "10:00am - 5:00pm" },
-  { dayOfTheWeek: "Fri", hours: "7:30am - 8:30am" },
-  { dayOfTheWeek: "Sat", hours: "Closed" },
-  { dayOfTheWeek: "Sun", hours: "Closed" },
+const locations = [
+  {
+    name: "Southcenter Macy's Court",
+    address: "2800 Southcenter Mall, Seattle, WA 98188",
+    timezone: "America/Los_Angeles",
+    hours: [
+      {
+        dayOfWeek: 0,
+        isClosed: false,
+        intervals: [{ open: "15:00", close: "18:00" }],
+      },
+      { dayOfWeek: 1, isClosed: true, intervals: [] },
+      { dayOfWeek: 2, isClosed: true, intervals: [] },
+      { dayOfWeek: 3, isClosed: true, intervals: [] },
+      { dayOfWeek: 4, isClosed: true, intervals: [] },
+      {
+        dayOfWeek: 5,
+        isClosed: false,
+        intervals: [{ open: "15:00", close: "19:00" }],
+      },
+      {
+        dayOfWeek: 6,
+        isClosed: false,
+        intervals: [{ open: "14:00", close: "19:00" }],
+      },
+    ],
+  },
+  {
+    name: "Ellensburg",
+    address: "1900 N. Brooklane St Apt i3",
+    timezone: "America/Los_Angeles",
+    hours: [
+      { dayOfWeek: 0, isClosed: true, intervals: [] },
+      {
+        dayOfWeek: 1,
+        isClosed: false,
+        intervals: [
+          { open: "09:00", close: "10:00" },
+          { open: "16:00", close: "17:00" },
+        ],
+      },
+      {
+        dayOfWeek: 2,
+        isClosed: false,
+        intervals: [{ open: "10:00", close: "17:00" }],
+      },
+      {
+        dayOfWeek: 3,
+        isClosed: false,
+        intervals: [
+          { open: "09:00", close: "11:00" },
+          { open: "16:00", close: "17:00" },
+        ],
+      },
+      {
+        dayOfWeek: 4,
+        isClosed: false,
+        intervals: [{ open: "10:00", close: "17:00" }],
+      },
+      { dayOfWeek: 5, isClosed: true, intervals: [] },
+      { dayOfWeek: 6, isClosed: true, intervals: [] },
+    ],
+  },
 ];
-
-const exampleCustomers = [
-  "Alex Morgan",
-  "Jordan Lee",
-  "Taylor Nguyen",
-  "Casey Patel",
-  "Riley Chen",
-  "Morgan Kim",
-  "Jamie Rivera",
-  "Avery Brooks",
-  "Cameron Diaz",
-  "Quinn Park",
-  "Drew Wilson",
-  "Skyler Garcia",
-  "Parker Thompson",
-  "Reese Martin",
-  "Rowan Clark",
-  "Emerson Davis",
-  "Finley Moore",
-  "Dakota Young",
-  "Kendall Scott",
-  "Sage Turner",
-];
-
-const createExampleOrders = (availableDrinks) => {
-  const sugarOptions = ["Full", "Half", "Zero"];
-  const iceOptions = ["Normal", "Less", "No"];
-  const pickupTimes = ["10:00 AM", "11:30 AM", "1:00 PM", "3:30 PM"];
-
-  return exampleCustomers.map((customerName, index) => {
-    const drinkCount = (index % 3) + 1;
-    const orderDrinks = Array.from({ length: drinkCount }, (_, itemIndex) => {
-      const drink = availableDrinks[(index + itemIndex * 2) % availableDrinks.length];
-      const quantity = ((index + itemIndex) % 2) + 1;
-
-      return {
-        drinkId: drink._id,
-        name: drink.name,
-        price: drink.price,
-        quantity,
-        sugar: sugarOptions[(index + itemIndex) % sugarOptions.length],
-        ice: iceOptions[(index + itemIndex) % iceOptions.length],
-      };
-    });
-
-    const pickupDate = new Date();
-    pickupDate.setDate(pickupDate.getDate() + (index % 14) + 1);
-    pickupDate.setHours(12, 0, 0, 0);
-
-    return {
-      customerName,
-      phoneNumber: `555-01${String(index + 1).padStart(2, "0")}`,
-      customerEmail: `example.order.${String(index + 1).padStart(2, "0")}@example.com`,
-      totalPrice: Number(
-        orderDrinks
-          .reduce((total, drink) => total + drink.price * drink.quantity, 0)
-          .toFixed(2),
-      ),
-      pickupDate,
-      pickupTime: pickupTimes[index % pickupTimes.length],
-      drinks: orderDrinks,
-    };
-  });
-};
 
 const seedDatabase = async () => {
   try {
-    await mongoose.connect(process.env.CONNECTION_STRING);
+    if (!process.env.CONNECTION_STRING) {
+      throw new Error("CONNECTION_STRING must be set before seeding.");
+    }
 
-    await Drink.deleteMany({});
+    await mongoose.connect(process.env.CONNECTION_STRING);
+    console.log(`Connected to database "${mongoose.connection.name}".`);
 
     await Promise.all([
-      ...drinks.map(({ name, ...drink }) =>
-        Drink.updateOne(
-          { name },
-          { $set: { name, ...drink } },
-          {
-            upsert: true,
-            runValidators: true,
-          },
-        ),
-      ),
-      ...hours.map(({ dayOfTheWeek, ...schedule }) =>
-        Hours.updateOne(
-          { dayOfTheWeek },
-          { $set: { dayOfTheWeek, ...schedule } },
-          { upsert: true, runValidators: true },
-        ),
-      ),
+      Drink.insertMany(drinks),
+      Location.insertMany(locations),
+      Topping.create({ name: "Cream Topping", isAvailable: true }),
     ]);
 
     const availableDrinks = await Drink.find().sort({ name: 1 });
@@ -162,20 +141,11 @@ const seedDatabase = async () => {
       throw new Error("Cannot seed example orders without drinks.");
     }
 
-    const exampleOrders = createExampleOrders(availableDrinks);
-    await Promise.all(
-      exampleOrders.map(({ customerEmail, ...order }) =>
-        Order.updateOne(
-          { customerEmail },
-          { $set: { customerEmail, ...order } },
-          { upsert: true, runValidators: true },
-        ),
-      ),
+    console.log(
+      `Seeded ${drinks.length} drinks, ${locations.length} locations with weekly hours, 1 topping.`,
     );
-
-    console.log("Seeded drinks, hours, and 20 example orders.");
   } catch (error) {
-    console.error("Failed to seed drinks, hours, and example orders:", error);
+    console.error("Failed to reset and seed the database:", error);
     process.exitCode = 1;
   } finally {
     await mongoose.disconnect();

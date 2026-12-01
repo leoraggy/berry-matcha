@@ -7,7 +7,9 @@ class OrderRepository {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || `Request failed with status ${response.status}`);
+        throw new Error(
+          data.message || `Request failed with status ${response.status}`,
+        );
       }
 
       return data;
@@ -19,6 +21,10 @@ class OrderRepository {
 
   async getAllOrders() {
     return this.request(API_BASE_URL);
+  }
+
+  async getCalendarOrders() {
+    return this.request(`${API_BASE_URL}/calendar`);
   }
 
   async getOrderById(id) {
@@ -47,5 +53,4 @@ class OrderRepository {
     });
   }
 }
-
 export default OrderRepository;

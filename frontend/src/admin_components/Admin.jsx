@@ -6,6 +6,9 @@ import styles from "./Admin.module.css";
 import SimpleBarChart from "../components/SimpleBarChart";
 import AdminDrinkList from "./AdminDrinkList";
 import EditModal from "./EditModal";
+import DrinkCalendar from "./DrinkCalendar";
+import ToppingManager from "./ToppingManager";
+import Hours from "./Hours";
 
 const drinkRepo = new DrinkRepository();
 const emptyDrink = {
@@ -32,7 +35,25 @@ function Admin() {
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
   const addDrinkButton = useRef(null);
+
+  const handleLogout = async () => {
+    setLogoutError("");
+    try {
+      const response = await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+      if (!response.ok) {
+        throw new Error(`Logout failed with status ${response.status}`);
+      }
+      window.location.assign("/");
+    } catch (error) {
+      console.error("Unable to log out admin:", error);
+      setLogoutError("Unable to log out. Please try again.");
+    }
+  };
 
   const clearSelectedImage = useCallback(() => {
     setSelectedImage(null);
@@ -206,23 +227,33 @@ function Admin() {
   }
 
   return (
-    <div className={styles["admin-page"]}>
+    <div className={styles.adminPage}>
       <title>Berry Matcha | Admin</title>
       <SimpleBarChart data={drinkSales} />
-      <header className={styles["admin-header"]}>
+      <DrinkCalendar />
+
+      <header className={styles.adminHeader}>
         <h1>Drink Admin</h1>
         <button
           ref={addDrinkButton}
           type="button"
-          className={`${styles["admin-primary-button"]} ${styles["admin-add-button"]}`}
+          className={`${styles.adminPrimaryButton} ${styles.adminAddButton}`}
           onClick={startAdding}
         >
           + Add a new drink
         </button>
       </header>
+      {logoutError && (
+        <p
+          className={`${styles.adminActionMessage} ${styles.isError}`}
+          role="alert"
+        >
+          {logoutError}
+        </p>
+      )}
       {deleteMessage && (
         <p
-          className={`${styles["admin-action-message"]}${deleteMessage.isError ? ` ${styles["is-error"]}` : ""}`}
+          className={`${styles.adminActionMessage}${deleteMessage.isError ? ` ${styles.isError}` : ""}`}
           role={deleteMessage.isError ? "alert" : "status"}
         >
           {deleteMessage.text}
@@ -251,6 +282,18 @@ function Admin() {
         onEdit={startEditing}
         onDelete={handleDelete}
       />
+
+      <ToppingManager />
+
+      <Hours />
+      <br />
+      <button
+        type="button"
+        className={styles.adminSecondaryButton}
+        onClick={handleLogout}
+      >
+        Sign out
+      </button>
     </div>
   );
 }

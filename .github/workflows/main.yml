@@ -5,11 +5,11 @@ on:
     branches: [ "main" ]
 
 env:
-  PROJECT_ID: <your-project-id>
-  GAR_NAME: <your-google-artifact-registry-name>
-  GAR_LOCATION: <your-google-artifact-registry-location>
-  SERVICE: <name-of-your-service> # You can put any name you want here
-  REGION: <region-where-to-deploy-your-service>
+  PROJECT_ID: berry-matcha-1
+  GAR_NAME: berry-matcha
+  GAR_LOCATION: us-west1
+  SERVICE: berry-matcha
+  REGION: us-west1
 
 jobs:
   deploy:

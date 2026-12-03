@@ -20,7 +20,6 @@ function OrderSummary({
               >
                 <p>
                   {item.quantity} × {item.name}
-                  {!item.isAvailable && " (unavailable)"}
                 </p>
                 <div className={styles.drinkListActions}>
                   <p>
@@ -48,9 +47,6 @@ function OrderSummary({
                 {item.toppings?.map((topping) => (
                   <li key={topping}>{topping}</li>
                 ))}
-                {item.hasUnavailableToppings && (
-                  <li>One or more toppings are unavailable. Remove this drink and add it again.</li>
-                )}
               </ul>
             </div>
           ))}

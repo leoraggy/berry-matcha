@@ -62,7 +62,9 @@ function About() {
             alt="image of kitchen"
             width={"100%"}
           />
+        </RevealOnScroll>
 
+        <RevealOnScroll className={styles.section}>
           <Hours />
         </RevealOnScroll>
 

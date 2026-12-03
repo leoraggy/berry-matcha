@@ -43,18 +43,17 @@ jobs:
         uses: google-github-actions/deploy-cloudrun@v2
         with:
           env_vars: |-
-            CONNECTION_STRING=${{ secrets.CONNECTION_STRING }}
-            STRIPE_PRIVATE_KEY=${{ secrets.STRIPE_PRIVATE_KEY }}
-            STRIPE_WEBHOOK_SECRET=${{ secrets.STRIPE_WEBHOOK_SECRET }}
+            ADMIN_EMAILS=${{ secrets.ADMIN_EMAILS }}
             CLIENT_URL=${{ secrets.CLIENT_URL }}
+            CONNECTION_STRING=${{ secrets.CONNECTION_STRING }}
             GOOGLE_CALLBACK_URL=${{ secrets.GOOGLE_CALLBACK_URL }}
-            SESSION_SECRET=${{ secrets.SESSION_SECRET }}
             GOOGLE_CLIENT_ID=${{ secrets.GOOGLE_CLIENT_ID }}
             GOOGLE_CLIENT_SECRET=${{ secrets.GOOGLE_CLIENT_SECRET }}
-            NEXTAUTH_URL=${{ secrets.NEXTAUTH_URL }}
-            NEXTAUTH_SECRET=${{ secrets.NEXTAUTH_SECRET }}
-            ADMIN_EMAILS=${{ secrets.ADMIN_EMAILS }}
             NODE_ENV=${{ secrets.NODE_ENV }}
+            SESSION_SECRET=${{ secrets.SESSION_SECRET }}
+            STRIPE_PRIVATE_KEY=${{ secrets.STRIPE_PRIVATE_KEY }}
+            STRIPE_WEBHOOK_SECRET=${{ secrets.STRIPE_WEBHOOK_SECRET }}
+
           flags: --port=3000
           service: ${{ env.SERVICE }}
           region: ${{ env.REGION }}

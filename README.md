@@ -13,3 +13,5 @@
 
 `docker build -t berry-matcha .`
 `docker run --name berry-matcha --env-file backend/.env -p 3000:3000 berry-matcha`
+
+banana

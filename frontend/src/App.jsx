@@ -41,10 +41,6 @@ const router = createBrowserRouter([
         element: <AdminRoute />,
       },
       {
-        path: "/loading",
-        element: <Loading />,
-      },
-      {
         path: "success",
         element: <Success />,
       },

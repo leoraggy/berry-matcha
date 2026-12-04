@@ -2,13 +2,8 @@
 
 ## Project Overview
 
-Berry Matcha is a full-stack online ordering application for a matcha and tea
-shop. Customers can browse drinks, customize orders, choose a pickup location
-and time, and check out with Stripe. Administrators can manage drinks,
-toppings, locations, hours, and orders.
-
-The project demonstrates a maintainable full-stack application with a React
-frontend, a REST API, persistent data storage, and third-party integrations.
+Berry Matcha is a full-stack ecommerce application for a matcha business. Customers can browse and order a drink, choose a pickup location
+and time, and checkout using Stripe. Admins can manage the menu, location, and hours.
 
 Technologies used:
 
@@ -24,56 +19,46 @@ Live site: [berrymatcha.leoragual.dev](https://berrymatcha.leoragual.dev/)
 
 ## API Endpoints
 
-| Method | Endpoint | Description | Access |
-| :--- | :--- | :--- | :--- |
-| **GET** | `/api/drinks` | Lists drinks. | Public |
-| **GET** | `/api/drinks/:id` | Gets a drink by ID. | Public |
-| **GET** | `/api/drinks/sales` | Gets drink sales data. | Admin |
-| **POST** | `/api/drinks` | Creates a drink. | Admin |
-| **PUT** | `/api/drinks/:id` | Updates a drink. | Admin |
-| **DELETE** | `/api/drinks/:id` | Deletes a drink. | Admin |
-| **POST** | `/api/drinks/image` | Uploads a drink image (`image` multipart field). | Admin |
-| **GET** | `/api/locations` | Lists pickup locations and hours. | Public |
-| **POST** | `/api/locations` | Creates a pickup location. | Admin |
-| **PUT** | `/api/locations/:id` | Updates a pickup location. | Admin |
-| **GET** | `/api/toppings` | Lists toppings. | Public |
-| **GET** | `/api/toppings/:id` | Gets a topping by ID. | Public |
-| **POST** | `/api/toppings` | Creates a topping. | Admin |
-| **DELETE** | `/api/toppings/:id` | Deletes a topping. | Admin |
-| **GET** | `/api/cart` | Gets the current session's cart. | Session |
-| **POST** | `/api/cart/items` | Adds an item to the current cart. | Session |
-| **DELETE** | `/api/cart/items/:cartItemId` | Removes an item from the current cart. | Session |
-| **GET** | `/api/orders` | Lists orders. | Admin |
-| **GET** | `/api/orders/calendar` | Gets orders for the admin calendar. | Admin |
-| **GET** | `/api/orders/:id` | Gets an order by ID. | Admin |
-| **POST** | `/api/orders` | Creates an order. | Admin |
-| **PUT** | `/api/orders/:id` | Updates an order. | Admin |
-| **DELETE** | `/api/orders/:id` | Deletes an order. | Admin |
-| **GET** | `/api/auth/google` | Starts Google OAuth sign-in. | Public |
-| **GET** | `/api/auth/google/callback` | Handles the Google OAuth callback. | OAuth |
-| **GET** | `/api/auth/me` | Gets the current administrator session. | Session |
-| **POST** | `/api/auth/logout` | Ends the administrator session. | Session |
-| **POST** | `/api/create-checkout-session` | Creates a Stripe Checkout session. | Session |
-| **GET** | `/api/order-details?session_id=:sessionId` | Gets details for a completed checkout. | Checkout session |
-| **POST** | `/api/stripe/webhook` | Receives Stripe webhook events. | Stripe signature |
-| **GET** | `/health/live` | Checks whether the server is running. | Public |
-| **GET** | `/health/ready` | Checks whether the server and MongoDB are ready. | Public |
+| Method             | Endpoint                                   | Description                                      | Access           |
+| :----------------- | :----------------------------------------- | :----------------------------------------------- | :--------------- |
+| **GET POST**       | `/api/drinks`                              | Drinks endpoints.                                | Public           |
+| **GET PUT DELETE** | `/api/drinks/:id`                          | Gets a drink by ID.                              | Public           |
+| **GET**            | `/api/drinks/sales`                        | Gets drink sales data.                           | Admin            |
+| **POST**           | `/api/drinks/image`                        | Uploads a drink image (`image` multipart field). | Admin            |
+| **GET POST**       | `/api/locations`                           | Lists pickup locations and hours.                | Public           |
+| **PUT**            | `/api/locations/:id`                       | Updates a pickup location.                       | Admin            |
+| **GET POST**       | `/api/toppings`                            | Lists endpoints.                                 | Public           |
+| **GET DELETE**     | `/api/toppings/:id`                        | Gets a topping by ID.                            | Public           |
+| **GET**            | `/api/cart`                                | Gets the current session's cart.                 | Session          |
+| **POST**           | `/api/cart/items`                          | Adds an item to the current cart.                | Session          |
+| **DELETE**         | `/api/cart/items/:cartItemId`              | Removes an item from the current cart.           | Session          |
+| **GET POST**       | `/api/orders`                              | Order endpoints.                                 | Admin            |
+| **GET PUT DELETE** | `/api/orders/:id`                          | Gets an order by ID.                             | Admin            |
+| **GET**            | `/api/orders/calendar`                     | Gets orders for the admin calendar.              | Admin            |
+| **GET**            | `/api/auth/google`                         | Starts Google OAuth sign-in.                     | Public           |
+| **GET**            | `/api/auth/google/callback`                | Handles the Google OAuth callback.               | OAuth            |
+| **GET**            | `/api/auth/me`                             | Gets the current administrator session.          | Session          |
+| **POST**           | `/api/auth/logout`                         | Ends the administrator session.                  | Session          |
+| **POST**           | `/api/create-checkout-session`             | Creates a Stripe Checkout session.               | Session          |
+| **GET**            | `/api/order-details?session_id=:sessionId` | Gets details for a completed checkout.           | Checkout session |
+| **POST**           | `/api/stripe/webhook`                      | Receives Stripe webhook events.                  | Stripe signature |
+| **GET**            | `/health/live`                             | Checks whether the server is running.            | Public           |
+| **GET**            | `/health/ready`                            | Checks whether the server and MongoDB are ready. | Public           |
 
 Administrator endpoints require a signed-in Google account whose email is
 configured in `ADMIN_EMAILS`.
 
 ## Pages
 
-| Path | Description | Access |
-| :--- | :--- | :--- |
-| `/` | Home page. | Public |
-| `/about` | About Berry Matcha. | Public |
-| `/menu` | Browse drinks. | Public |
-| `/menu/:id` | View and customize a drink. | Public |
-| `/order` | Review the cart and choose pickup details. | Public |
-| `/success` | Checkout success page. | Public |
-| `/loading` | Checkout loading page. | Public |
-| `/admin` | Admin dashboard for shop management. | Admin |
+| Path        | Description                                | Access |
+| :---------- | :----------------------------------------- | :----- |
+| `/`         | Home page.                                 | Public |
+| `/about`    | About Berry Matcha.                        | Public |
+| `/menu`     | Browse drinks.                             | Public |
+| `/menu/:id` | View and customize a drink.                | Public |
+| `/order`    | Review the cart and choose pickup details. | Public |
+| `/success`  | Checkout success page.                     | Public |
+| `/admin`    | Admin dashboard for shop management.       | Admin  |
 
 Unknown paths display the not-found page.
 
@@ -91,8 +76,8 @@ Unknown paths display the not-found page.
 
 From the project root, copy the example environment file:
 
-```powershell
-Copy-Item backend\.env.example backend\.env
+```bash
+copy backend/.env.example backend/.env
 ```
 
 Fill in the values in `backend/.env`. The backend requires a MongoDB
@@ -113,8 +98,8 @@ files, OAuth secrets, Stripe secrets, or service-account private keys.
 
 In one terminal:
 
-```powershell
-Set-Location backend
+```bash
+cd backend
 npm install
 npm run seed
 npm run dev
@@ -125,8 +110,8 @@ locations, and a topping.
 
 In a second terminal:
 
-```powershell
-Set-Location frontend
+```bash
+cd frontend
 npm install
 npm run dev
 ```
@@ -138,18 +123,11 @@ requests to the backend at `http://localhost:3000`.
 
 From the project root, after configuring `backend/.env`:
 
-```powershell
+```bash
 docker build -t berry-matcha .
 docker run --name berry-matcha --env-file backend\.env -p 3000:3000 berry-matcha
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+# Archecture of Project
 
-### Deploy to Cloud Run
-
-The workflow in `.github/workflows/main.yml` builds and pushes the image to
-Artifact Registry, then deploys it to Cloud Run when changes are pushed to
-`master`. Configure its required secrets in the GitHub `production`
-environment. For Cloud Storage uploads in Cloud Run, assign the service a
-runtime service account with permission to create objects in the image bucket;
-do not deploy a service-account private key with the container.
+<img width="552" height="444" alt="Berry Matcha drawio" src="https://github.com/user-attachments/assets/46411807-84c0-4353-9c0d-bb3b7a77bc5f" />

@@ -17,3 +17,22 @@ export const formatPickupDateTime = (dateValue, timeValue) => {
   return `${formattedDate} at ${formattedTime}`;
 };
 
+export function formatPhoneNumber(value) {
+  // Strip all non-digit characters and limit to 10 digits
+  const digits = value.replace(/\D/g, "").substring(0, 10);
+
+  const areaCode = digits.substring(0, 3);
+  const middle = digits.substring(3, 6);
+  const last = digits.substring(6, 10);
+
+  if (digits.length > 6) {
+    return `(${areaCode}) ${middle}-${last}`;
+  }
+  if (digits.length > 3) {
+    return `(${areaCode}) ${middle}`;
+  }
+  if (digits.length > 0) {
+    return `(${areaCode}`;
+  }
+  return "";
+}

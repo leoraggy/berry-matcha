@@ -8,6 +8,7 @@ import { createCheckoutSession } from "../data/checkoutService";
 import { getCart, removeCartItem } from "../data/cartService";
 import LocationRepository from "../data/locationRepository";
 import { useOrderForm } from "../context/useOrderForm";
+import { formatPhoneNumber } from "../data/time";
 
 const locationRepository = new LocationRepository();
 
@@ -94,6 +95,14 @@ function Order() {
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [removingItemId, setRemovingItemId] = useState(null);
   const { formData, setFormData } = useOrderForm();
+
+  const handlePhoneChange = (e) => {
+    const formatted = formatPhoneNumber(e.target.value);
+    setFormData((currentData) => ({
+      ...currentData,
+      phone: formatted,
+    }));
+  };
 
   useEffect(() => {
     let active = true;
@@ -237,9 +246,7 @@ function Order() {
     <div className={styles.orderPage}>
       <title>Berry Matcha | Order</title>
       <div className={styles.orderContainer}>
-        <div
-          className={`${styles.orderSection} ${styles.bigOrderSection}`}
-        >
+        <div className={`${styles.orderSection} ${styles.bigOrderSection}`}>
           <h1 className={styles.orderHeader}>Place Order</h1>
           <form className={styles.orderForm} onSubmit={handleSubmit}>
             <div className={styles.orderSection}>
@@ -280,12 +287,7 @@ function Order() {
                     type="tel"
                     name="phone"
                     value={formData.phone}
-                    onChange={(event) =>
-                      setFormData((currentData) => ({
-                        ...currentData,
-                        phone: event.target.value,
-                      }))
-                    }
+                    onChange={handlePhoneChange}
                     required
                   />
                 </label>

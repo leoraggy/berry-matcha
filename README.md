@@ -19,31 +19,24 @@ Live site: [berrymatcha.leoragual.dev](https://berrymatcha.leoragual.dev/)
 
 ## API Endpoints
 
-| Method             | Endpoint                                   | Description                                      | Access           |
-| :----------------- | :----------------------------------------- | :----------------------------------------------- | :--------------- |
-| **GET POST**       | `/api/drinks`                              | Drinks endpoints.                                | Public           |
-| **GET PUT DELETE** | `/api/drinks/:id`                          | Gets a drink by ID.                              | Public           |
-| **GET**            | `/api/drinks/sales`                        | Gets drink sales data.                           | Admin            |
-| **POST**           | `/api/drinks/image`                        | Uploads a drink image (`image` multipart field). | Admin            |
-| **GET POST**       | `/api/locations`                           | Lists pickup locations and hours.                | Public           |
-| **PUT**            | `/api/locations/:id`                       | Updates a pickup location.                       | Admin            |
-| **GET POST**       | `/api/toppings`                            | Lists endpoints.                                 | Public           |
-| **GET DELETE**     | `/api/toppings/:id`                        | Gets a topping by ID.                            | Public           |
-| **GET**            | `/api/cart`                                | Gets the current session's cart.                 | Session          |
-| **POST**           | `/api/cart/items`                          | Adds an item to the current cart.                | Session          |
-| **DELETE**         | `/api/cart/items/:cartItemId`              | Removes an item from the current cart.           | Session          |
-| **GET POST**       | `/api/orders`                              | Order endpoints.                                 | Admin            |
-| **GET PUT DELETE** | `/api/orders/:id`                          | Gets an order by ID.                             | Admin            |
-| **GET**            | `/api/orders/calendar`                     | Gets orders for the admin calendar.              | Admin            |
-| **GET**            | `/api/auth/google`                         | Starts Google OAuth sign-in.                     | Public           |
-| **GET**            | `/api/auth/google/callback`                | Handles the Google OAuth callback.               | OAuth            |
-| **GET**            | `/api/auth/me`                             | Gets the current administrator session.          | Session          |
-| **POST**           | `/api/auth/logout`                         | Ends the administrator session.                  | Session          |
-| **POST**           | `/api/create-checkout-session`             | Creates a Stripe Checkout session.               | Session          |
-| **GET**            | `/api/order-details?session_id=:sessionId` | Gets details for a completed checkout.           | Checkout session |
-| **POST**           | `/api/stripe/webhook`                      | Receives Stripe webhook events.                  | Stripe signature |
-| **GET**            | `/health/live`                             | Checks whether the server is running.            | Public           |
-| **GET**            | `/health/ready`                            | Checks whether the server and MongoDB are ready. | Public           |
+| Method             | Endpoint                      | Description                                      | Access  |
+| :----------------- | :---------------------------- | :----------------------------------------------- | :------ |
+| **GET POST**       | `/api/drinks`                 | Drinks endpoints.                                | Public  |
+| **GET PUT DELETE** | `/api/drinks/:id`             | Drink endpoints by ID                            | Public  |
+| **GET**            | `/api/drinks/sales`           | Gets drink sales data.                           | Admin   |
+| **POST**           | `/api/drinks/image`           | Uploads a drink image (`image` multipart field). | Admin   |
+| **GET POST**       | `/api/locations`              | Lists pickup locations and hours.                | Public  |
+| **PUT**            | `/api/locations/:id`          | Updates a pickup location.                       | Admin   |
+| **GET POST**       | `/api/toppings`               | Topping endpoints.                               | Public  |
+| **GET DELETE**     | `/api/toppings/:id`           | Topping endpoints by ID.                         | Public  |
+| **GET**            | `/api/cart`                   | Gets the current session's cart.                 | Session |
+| **POST**           | `/api/cart/items`             | Adds an item to the current cart.                | Session |
+| **DELETE**         | `/api/cart/items/:cartItemId` | Removes an item from the current cart.           | Session |
+| **GET POST**       | `/api/orders`                 | Order endpoints.                                 | Admin   |
+| **GET PUT DELETE** | `/api/orders/:id`             | Gets an order by ID.                             | Admin   |
+| **GET**            | `/api/orders/calendar`        | Gets orders for the admin calendar.              | Admin   |
+| **GET**            | `/health/live`                | Checks whether the server is running.            | Public  |
+| **GET**            | `/health/ready`               | Checks whether the server and MongoDB are ready. | Public  |
 
 Administrator endpoints require a signed-in Google account whose email is
 configured in `ADMIN_EMAILS`.

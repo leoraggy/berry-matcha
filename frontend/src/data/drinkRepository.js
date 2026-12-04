@@ -1,3 +1,5 @@
+import { getCachedRequest, invalidateCachedRequests } from "./requestCache";
+
 const API_BASE_URL = "/api/drinks";
 
 class DrinkRepository {
@@ -18,7 +20,7 @@ class DrinkRepository {
   }
 
   async getAllDrinks() {
-    return this.request(API_BASE_URL);
+    return getCachedRequest("drinks:list", () => this.request(API_BASE_URL));
   }
 
   async getDrinkSales() {
@@ -26,7 +28,9 @@ class DrinkRepository {
   }
 
   async getDrinkById(id) {
-    return this.request(`${API_BASE_URL}/${encodeURIComponent(id)}`);
+    return getCachedRequest(`drinks:${id}`, () =>
+      this.request(`${API_BASE_URL}/${encodeURIComponent(id)}`),
+    );
   }
 
   async uploadDrinkImage(file) {
@@ -40,25 +44,37 @@ class DrinkRepository {
   }
 
   async createDrink(drink) {
-    return this.request(API_BASE_URL, {
+    const result = await this.request(API_BASE_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(drink),
     });
+    invalidateCachedRequests("drinks:");
+    return result;
   }
 
   async updateDrink(id, drink) {
-    return this.request(`${API_BASE_URL}/${encodeURIComponent(id)}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(drink),
-    });
+    const result = await this.request(
+      `${API_BASE_URL}/${encodeURIComponent(id)}`,
+      {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(drink),
+      },
+    );
+    invalidateCachedRequests("drinks:");
+    return result;
   }
 
   async deleteDrink(id) {
-    return this.request(`${API_BASE_URL}/${encodeURIComponent(id)}`, {
-      method: "DELETE",
-    });
+    const result = await this.request(
+      `${API_BASE_URL}/${encodeURIComponent(id)}`,
+      {
+        method: "DELETE",
+      },
+    );
+    invalidateCachedRequests("drinks:");
+    return result;
   }
 }
 

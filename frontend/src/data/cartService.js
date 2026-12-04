@@ -1,3 +1,5 @@
+import { getCachedRequest, invalidateCachedRequests } from "./requestCache";
+
 const CART_API_URL = "/api/cart";
 
 const request = async (url, options = {}) => {
@@ -18,16 +20,26 @@ const request = async (url, options = {}) => {
   return data;
 };
 
-export const getCart = () => request(CART_API_URL);
+export const getCart = () =>
+  getCachedRequest("cart:current", () => request(CART_API_URL), 10_000);
 
-export const addCartItem = (item) =>
-  request(`${CART_API_URL}/items`, {
+export const addCartItem = async (item) => {
+  const result = await request(`${CART_API_URL}/items`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(item),
   });
+  invalidateCachedRequests("cart:");
+  return result;
+};
 
-export const removeCartItem = (cartItemId) =>
-  request(`${CART_API_URL}/items/${encodeURIComponent(cartItemId)}`, {
-    method: "DELETE",
-  });
+export const removeCartItem = async (cartItemId) => {
+  const result = await request(
+    `${CART_API_URL}/items/${encodeURIComponent(cartItemId)}`,
+    {
+      method: "DELETE",
+    },
+  );
+  invalidateCachedRequests("cart:");
+  return result;
+};

@@ -1,3 +1,5 @@
+import { getCachedRequest, invalidateCachedRequests } from "./requestCache";
+
 const API_BASE_URL = "/api/toppings";
 
 class ToppingRepository {
@@ -20,25 +22,36 @@ class ToppingRepository {
   }
 
   async getAllToppings() {
-    return this.request(API_BASE_URL);
+    return getCachedRequest("toppings:list", () =>
+      this.request(API_BASE_URL),
+    );
   }
 
   async getToppingById(id) {
-    return this.request(`${API_BASE_URL}/${encodeURIComponent(id)}`);
+    return getCachedRequest(`toppings:${id}`, () =>
+      this.request(`${API_BASE_URL}/${encodeURIComponent(id)}`),
+    );
   }
 
   async createTopping(topping) {
-    return this.request(API_BASE_URL, {
+    const result = await this.request(API_BASE_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(topping),
     });
+    invalidateCachedRequests("toppings:");
+    return result;
   }
 
   async deleteTopping(id) {
-    return this.request(`${API_BASE_URL}/${encodeURIComponent(id)}`, {
-      method: "DELETE",
-    });
+    const result = await this.request(
+      `${API_BASE_URL}/${encodeURIComponent(id)}`,
+      {
+        method: "DELETE",
+      },
+    );
+    invalidateCachedRequests("toppings:");
+    return result;
   }
 }
 

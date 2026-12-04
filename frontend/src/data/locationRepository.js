@@ -1,3 +1,5 @@
+import { getCachedRequest, invalidateCachedRequests } from "./requestCache";
+
 const API_BASE_URL = "/api/locations";
 
 class LocationRepository {
@@ -15,23 +17,32 @@ class LocationRepository {
   }
 
   async getAllLocations() {
-    return this.request(API_BASE_URL);
+    return getCachedRequest("locations:list", () =>
+      this.request(API_BASE_URL),
+    );
   }
 
   async createLocation(location) {
-    return this.request(API_BASE_URL, {
+    const result = await this.request(API_BASE_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(location),
     });
+    invalidateCachedRequests("locations:");
+    return result;
   }
 
   async updateLocation(id, location) {
-    return this.request(`${API_BASE_URL}/${encodeURIComponent(id)}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(location),
-    });
+    const result = await this.request(
+      `${API_BASE_URL}/${encodeURIComponent(id)}`,
+      {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(location),
+      },
+    );
+    invalidateCachedRequests("locations:");
+    return result;
   }
 }
 

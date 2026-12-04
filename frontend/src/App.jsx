@@ -9,6 +9,8 @@ import NotFound from "./pages/NotFound";
 import Layout from "./components/Layout";
 import Loading from "./components/Loading";
 import Success from "./pages/Success";
+import { OrderFormProvider } from "./context/OrderFormProvider";
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -55,7 +57,11 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <OrderFormProvider>
+      <RouterProvider router={router} />
+    </OrderFormProvider>
+  );
 }
 
 export default App;

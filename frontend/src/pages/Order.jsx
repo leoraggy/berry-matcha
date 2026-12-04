@@ -7,6 +7,7 @@ import OrderSummary from "../components/OrderSummary";
 import { createCheckoutSession } from "../data/checkoutService";
 import { getCart, removeCartItem } from "../data/cartService";
 import LocationRepository from "../data/locationRepository";
+import { useOrderForm } from "../context/useOrderForm";
 
 const locationRepository = new LocationRepository();
 
@@ -92,11 +93,7 @@ function Order() {
   const [checkoutError, setCheckoutError] = useState(null);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [removingItemId, setRemovingItemId] = useState(null);
-  const [formData, setFormData] = useState({
-    pickupDate: "",
-    pickupTime: "",
-    location: "",
-  });
+  const { formData, setFormData } = useOrderForm();
 
   useEffect(() => {
     let active = true;
@@ -199,11 +196,10 @@ function Order() {
       return;
     }
 
-    const submittedFields = new FormData(event.currentTarget);
     const order = {
-      name: submittedFields.get("name")?.toString().trim(),
-      phone: submittedFields.get("phone")?.toString().trim(),
-      email: submittedFields.get("email")?.toString().trim(),
+      name: formData.name.trim(),
+      phone: formData.phone.trim(),
+      email: formData.email.trim(),
       pickupDate: formData.pickupDate,
       pickupTime: formData.pickupTime,
       location: formData.location,
@@ -250,15 +246,48 @@ function Order() {
               <div className={styles.customerFields}>
                 <label>
                   Name
-                  <input type="text" name="name" required />
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={(event) =>
+                      setFormData((currentData) => ({
+                        ...currentData,
+                        name: event.target.value,
+                      }))
+                    }
+                    required
+                  />
                 </label>
                 <label>
                   Email
-                  <input type="email" name="email" required />
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={(event) =>
+                      setFormData((currentData) => ({
+                        ...currentData,
+                        email: event.target.value,
+                      }))
+                    }
+                    required
+                  />
                 </label>
                 <label>
                   Phone number
-                  <input type="tel" name="phone" required />
+                  <input
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={(event) =>
+                      setFormData((currentData) => ({
+                        ...currentData,
+                        phone: event.target.value,
+                      }))
+                    }
+                    required
+                  />
                 </label>
               </div>
             </div>

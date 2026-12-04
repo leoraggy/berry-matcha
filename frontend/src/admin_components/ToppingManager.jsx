@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import ToppingRepository from "../data/toppingRepository";
-import styles from "./ToppingManager.module.css";
+import styles from "./styles/ToppingManager.module.css";
 import Loading from "../components/Loading";
 import Error from "../components/Error";
 const toppingRepository = new ToppingRepository();

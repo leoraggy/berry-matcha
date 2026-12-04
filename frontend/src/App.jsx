@@ -7,7 +7,6 @@ import Order from "./pages/Order";
 import AdminRoute from "./admin_components/AdminRoute";
 import NotFound from "./pages/NotFound";
 import Layout from "./components/Layout";
-import Loading from "./components/Loading";
 import Success from "./pages/Success";
 import { OrderFormProvider } from "./context/OrderFormProvider";
 

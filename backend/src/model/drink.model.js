@@ -19,7 +19,11 @@ const drinkSchema = new mongoose.Schema({
     default: true,
   },
   allergens: String,
-  imageLink: String,
+  imageLink: {
+    type: String,
+    default:
+      "https://storage.googleapis.com/berry-matcha-photos/coconut-matcha-fake.jpg",
+  },
 });
 
 export default mongoose.model("Drink", drinkSchema);

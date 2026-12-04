@@ -3,8 +3,9 @@ import styles from "../pages/styles/Order.module.css";
 function OrderSummary({
   orderItems,
   totalPrice,
-  removeDrinkFromList,
-  removingItemId,
+  totalQuantity,
+  changeDrinkQuantity,
+  updatingItemId,
   checkoutError,
   isCheckingOut,
   hasUnavailableItems,
@@ -18,27 +19,40 @@ function OrderSummary({
               <div
                 className={`${styles.drinkListFlex} ${styles.orderItemHeading}`}
               >
-                <p>
-                  {item.quantity} × {item.name}
-                </p>
+                <p>{item.name}</p>
                 <div className={styles.drinkListActions}>
+                  <div
+                    className={styles.cartQuantityControls}
+                    role="group"
+                    aria-label={`${item.name} quantity`}
+                  >
+                    <button
+                      type="button"
+                      aria-label={`Subtract one ${item.name}`}
+                      disabled={Boolean(updatingItemId) || isCheckingOut}
+                      onClick={() => changeDrinkQuantity(item, -1)}
+                    >
+                      −
+                    </button>
+                    <span aria-live="polite">{item.quantity}</span>
+                    <button
+                      type="button"
+                      aria-label={`Add one ${item.name}`}
+                      disabled={
+                        totalQuantity >= 5 ||
+                        Boolean(updatingItemId) ||
+                        isCheckingOut
+                      }
+                      onClick={() => changeDrinkQuantity(item, 1)}
+                    >
+                      +
+                    </button>
+                  </div>
                   <p>
                     {item.price === null
                       ? "—"
                       : `$${(item.price * item.quantity).toFixed(2)}`}
                   </p>
-                  <button
-                    type="button"
-                    className={styles.removeDrinkButton}
-                    disabled={
-                      removingItemId === item.cartItemId || isCheckingOut
-                    }
-                    onClick={() => removeDrinkFromList(item.cartItemId)}
-                  >
-                    {removingItemId === item.cartItemId
-                      ? "Removing..."
-                      : "Remove"}
-                  </button>
                 </div>
               </div>
               <ul className={styles.orderItemPreferences}>
@@ -62,7 +76,7 @@ function OrderSummary({
                 orderItems.length === 0 ||
                 hasUnavailableItems ||
                 isCheckingOut ||
-                Boolean(removingItemId)
+                Boolean(updatingItemId)
               }
             >
               {isCheckingOut ? "Redirecting to checkout..." : "Checkout"}

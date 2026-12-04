@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import LocationRepository from "../data/locationRepository";
-import styles from "./Hours.module.css";
+import styles from "./styles/Hours.module.css";
 import ToggleSwitch from "./ToggleSwitch";
 
 const locationRepository = new LocationRepository();

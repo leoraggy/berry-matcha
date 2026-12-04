@@ -43,3 +43,16 @@ export const removeCartItem = async (cartItemId) => {
   invalidateCachedRequests("cart:");
   return result;
 };
+
+export const updateCartItemQuantity = async (cartItemId, quantity) => {
+  const result = await request(
+    `${CART_API_URL}/items/${encodeURIComponent(cartItemId)}`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ quantity }),
+    },
+  );
+  invalidateCachedRequests("cart:");
+  return result;
+};

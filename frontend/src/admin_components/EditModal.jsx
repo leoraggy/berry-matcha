@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import styles from "./Admin.module.css";
+import styles from "./styles/Admin.module.css";
 
 function EditModal({
   editingId,
@@ -114,7 +114,7 @@ function EditModal({
             {(imagePreview || formData.imageLink) && (
               <img
                 className={styles.adminImagePreview}
-                src={imagePreview || formData.imageLink}
+                src={formData.imageLink || imagePreview}
                 alt="Drink preview"
               />
             )}

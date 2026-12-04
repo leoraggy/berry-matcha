@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import DrinkRepository from "../data/drinkRepository";
 import Loading from "../components/Loading";
 import Error from "../components/Error";
-import styles from "./Admin.module.css";
+import styles from "./styles/Admin.module.css";
 import SimpleBarChart from "../components/SimpleBarChart";
 import AdminDrinkList from "./AdminDrinkList";
 import EditModal from "./EditModal";
@@ -26,7 +26,9 @@ function Admin() {
   const [drinkSales, setDrinkSales] = useState([]);
   const [formData, setFormData] = useState(emptyDrink);
   const [selectedImage, setSelectedImage] = useState(null);
-  const [imagePreview, setImagePreview] = useState("");
+  const [imagePreview, setImagePreview] = useState(
+    "https://storage.googleapis.com/berry-matcha-photos/coconut-matcha-fake.jpg",
+  );
   const [editingId, setEditingId] = useState(null);
   const [loadError, setLoadError] = useState(null);
   const [message, setMessage] = useState("");
@@ -57,7 +59,9 @@ function Admin() {
 
   const clearSelectedImage = useCallback(() => {
     setSelectedImage(null);
-    setImagePreview("");
+    setImagePreview(
+      "https://storage.googleapis.com/berry-matcha-photos/coconut-matcha-fake.jpg",
+    );
   }, []);
 
   const fetchDrinks = useCallback(
@@ -79,7 +83,9 @@ function Admin() {
     setEditingId(null);
     setModalOpen(false);
     setMessage("");
-    requestAnimationFrame(() => addDrinkButton.current?.focus());
+    requestAnimationFrame(() =>
+      addDrinkButton.current?.focus({ preventScroll: true }),
+    );
   }, [clearSelectedImage]);
 
   useEffect(() => {
@@ -133,7 +139,7 @@ function Admin() {
     setEditingId(drink._id);
     setFormData({
       name: drink.name,
-      price: String(drink.price),
+      price: String(drink.price.toFixed(2)),
       category: drink.category,
       description: drink.description ?? "",
       allergens: drink.allergens ?? "",

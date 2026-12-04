@@ -5,7 +5,11 @@ import Loading from "../components/Loading";
 import Error from "../components/Error";
 import OrderSummary from "../components/OrderSummary";
 import { createCheckoutSession } from "../data/checkoutService";
-import { getCart, removeCartItem } from "../data/cartService";
+import {
+  getCart,
+  removeCartItem,
+  updateCartItemQuantity,
+} from "../data/cartService";
 import LocationRepository from "../data/locationRepository";
 import { useOrderForm } from "../context/useOrderForm";
 import { formatPhoneNumber } from "../data/time";
@@ -93,7 +97,7 @@ function Order() {
   const [loading, setLoading] = useState(true);
   const [checkoutError, setCheckoutError] = useState(null);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
-  const [removingItemId, setRemovingItemId] = useState(null);
+  const [updatingItemId, setUpdatingItemId] = useState(null);
   const { formData, setFormData } = useOrderForm();
 
   const handlePhoneChange = (e) => {
@@ -183,15 +187,20 @@ function Order() {
     now,
   );
 
-  const removeDrinkFromList = async (cartItemId) => {
+  const changeDrinkQuantity = async (item, change) => {
     setCheckoutError(null);
-    setRemovingItemId(cartItemId);
+    setUpdatingItemId(item.cartItemId);
     try {
-      setCart(await removeCartItem(cartItemId));
-    } catch (removeError) {
-      setCheckoutError(removeError.message || "Unable to remove this drink.");
+      const quantity = item.quantity + change;
+      const updatedCart =
+        quantity === 0
+          ? await removeCartItem(item.cartItemId)
+          : await updateCartItemQuantity(item.cartItemId, quantity);
+      setCart(updatedCart);
+    } catch (updateError) {
+      setCheckoutError(updateError.message || "Unable to update this drink.");
     } finally {
-      setRemovingItemId(null);
+      setUpdatingItemId(null);
     }
   };
 
@@ -408,8 +417,9 @@ function Order() {
               <OrderSummary
                 orderItems={orderItems}
                 totalPrice={cart.totalPrice}
-                removeDrinkFromList={removeDrinkFromList}
-                removingItemId={removingItemId}
+                totalQuantity={cart.totalQuantity}
+                changeDrinkQuantity={changeDrinkQuantity}
+                updatingItemId={updatingItemId}
                 checkoutError={checkoutError}
                 isCheckingOut={isCheckingOut}
                 hasUnavailableItems={hasUnavailableItems}

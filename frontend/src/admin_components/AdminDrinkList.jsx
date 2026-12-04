@@ -1,4 +1,4 @@
-import styles from "./Admin.module.css";
+import styles from "./styles/Admin.module.css";
 
 function AdminDrinkList({ drinks, drinkSales, deletingId, onEdit, onDelete }) {
   const categories = [
@@ -64,9 +64,7 @@ function AdminDrinkList({ drinks, drinkSales, deletingId, onEdit, onDelete }) {
             ))}
           </div>
         ) : (
-          <p className={styles.adminEmpty}>
-            No drinks in this category yet.
-          </p>
+          <p className={styles.adminEmpty}>No drinks in this category yet.</p>
         )}
       </div>
     );

@@ -123,6 +123,44 @@ export const removeCartItem = async (req, res, next) => {
   }
 };
 
+export const updateCartItemQuantity = async (req, res, next) => {
+  try {
+    const { quantity } = req.body ?? {};
+    if (
+      !Number.isInteger(quantity) ||
+      quantity < 1 ||
+      quantity > MAX_CART_QUANTITY
+    ) {
+      return res.status(400).json({ error: "Invalid cart quantity." });
+    }
+
+    req.session.cart ??= [];
+    const item = req.session.cart.find(
+      (cartItem) => cartItem.cartItemId === req.params.cartItemId,
+    );
+
+    if (!item) {
+      return res.status(404).json({ error: "Cart item not found." });
+    }
+
+    const currentQuantity = req.session.cart.reduce(
+      (total, cartItem) => total + cartItem.quantity,
+      0,
+    );
+    if (currentQuantity - item.quantity + quantity > MAX_CART_QUANTITY) {
+      return res.status(400).json({
+        error: `Cart cannot contain more than ${MAX_CART_QUANTITY} drinks.`,
+      });
+    }
+
+    item.quantity = quantity;
+    await saveSession(req);
+    res.json(await getCartDetails(req.session.cart));
+  } catch (error) {
+    next(error);
+  }
+};
+
 const getCartDetails = async (items) => {
   if (items.length === 0) {
     return { items: [], totalQuantity: 0, totalPrice: 0 };

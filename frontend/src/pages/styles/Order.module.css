@@ -308,14 +308,42 @@
   font-size: 0.82rem;
 }
 
-.removeDrinkButton {
-  border: 0;
-  background: transparent;
-  color: #718767;
+.cartQuantityControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #345b35;
+  font-variant-numeric: tabular-nums;
+}
+
+.cartQuantityControls button {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid #d6dfd2;
+  border-radius: 50%;
+  background: #fff;
+  color: #345b35;
   cursor: pointer;
   font: inherit;
-  font-size: 0.8rem;
-  text-decoration: underline;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.cartQuantityControls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.cartQuantityControls button:focus-visible {
+  outline: 3px solid rgb(177 195 159 / 65%);
+  outline-offset: 2px;
+}
+
+.cartQuantityControls span {
+  min-width: 1ch;
+  text-align: center;
 }
 
 .drinkOptions {

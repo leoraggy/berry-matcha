@@ -54,9 +54,7 @@ function DrinkDetails({ drink, toppings }) {
         </div>
 
         <div className={styles.drinkDetailsCopy}>
-          <span className={styles.drinkDetailsEyebrow}>
-            {category || "Berry Matcha favorite"}
-          </span>
+          <span className={styles.drinkDetailsEyebrow}>{category}</span>
           <h1>{name}</h1>
           <p className={styles.drinkDetailsIntro}>{description}</p>
           <div className={styles.drinkDetailsPurchase}>

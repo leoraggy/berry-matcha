@@ -5,7 +5,7 @@ const localizer = momentLocalizer(moment);
 import { useCallback, useEffect, useRef, useState } from "react";
 import { formatPickupDateTime } from "../data/time";
 import OrderRepository from "../data/orderRepository";
-import styles from "./DrinkCalendar.module.css";
+import styles from "./styles//DrinkCalendar.module.css";
 
 const orderRepository = new OrderRepository();
 

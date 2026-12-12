@@ -10,9 +10,6 @@ const stripePrivateKey = process.env.STRIPE_PRIVATE_KEY?.trim();
 if (!stripePrivateKey) {
   throw new Error("STRIPE_PRIVATE_KEY must be configured.");
 }
-if (!/^sk_(?:test|live)_/.test(stripePrivateKey)) {
-  throw new Error("STRIPE_PRIVATE_KEY must be a valid Stripe secret key.");
-}
 if (
   process.env.NODE_ENV === "production" &&
   stripePrivateKey.startsWith("sk_test_")

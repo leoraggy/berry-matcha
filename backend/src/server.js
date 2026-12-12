@@ -26,10 +26,6 @@ if (!/^mongodb(?:\+srv)?:\/\//.test(process.env.CONNECTION_STRING.trim())) {
   );
 }
 
-if (!/^sk_(?:test|live)_/.test(process.env.STRIPE_PRIVATE_KEY.trim())) {
-  throw new Error("STRIPE_PRIVATE_KEY must be a valid Stripe secret key.");
-}
-
 if (
   process.env.NODE_ENV === "production" &&
   process.env.STRIPE_PRIVATE_KEY.startsWith("sk_test_")

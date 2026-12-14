@@ -9,7 +9,10 @@ const mocks = vi.hoisted(() => ({
   retrieve: vi.fn(),
   constructEvent: vi.fn(),
   findByIdAndUpdate: vi.fn(),
+  findOneAndUpdate: vi.fn(),
+  findById: vi.fn(),
   locationFindOne: vi.fn(),
+  sendOrderEmail: vi.fn(),
 }));
 
 vi.mock("stripe", () => ({
@@ -24,7 +27,15 @@ vi.mock("../src/model/drink.model.js", () => ({
 }));
 
 vi.mock("../src/model/order.model.js", () => ({
-  default: { findByIdAndUpdate: mocks.findByIdAndUpdate },
+  default: {
+    findByIdAndUpdate: mocks.findByIdAndUpdate,
+    findOneAndUpdate: mocks.findOneAndUpdate,
+    findById: mocks.findById,
+  },
+}));
+
+vi.mock("../src/config/nodemail.js", () => ({
+  sendOrderEmail: mocks.sendOrderEmail,
 }));
 
 vi.mock("../src/model/topping.model.js", () => ({
@@ -74,6 +85,8 @@ describe("checkout controller", () => {
       internalField: "not returned",
     };
     mocks.findByIdAndUpdate.mockResolvedValue(order);
+    mocks.findOneAndUpdate.mockResolvedValue(order);
+    mocks.sendOrderEmail.mockResolvedValue();
     const res = response();
 
     await getOrderDetails(
@@ -95,6 +108,8 @@ describe("checkout controller", () => {
       { status: "paid" },
       { new: true },
     );
+    expect(mocks.findOneAndUpdate).toHaveBeenCalled();
+    expect(mocks.sendOrderEmail).toHaveBeenCalledWith(order);
     expect(res.json).toHaveBeenCalledWith({
       order: {
         _id: "order-1",
@@ -253,7 +268,9 @@ describe("checkout controller", () => {
       },
     };
     mocks.constructEvent.mockReturnValue(event);
+    mocks.findOneAndUpdate.mockResolvedValue({ _id: "order-1" });
     mocks.findByIdAndUpdate.mockResolvedValue({ _id: "order-1" });
+    mocks.sendOrderEmail.mockResolvedValue();
     const res = response();
     const rawBody = Buffer.from('{"id":"evt_test"}');
 
@@ -270,11 +287,20 @@ describe("checkout controller", () => {
       "test-signature",
       "whsec_test",
     );
-    expect(mocks.findByIdAndUpdate).toHaveBeenCalledWith(
-      "order-1",
-      { status: "paid" },
-      { new: false, runValidators: true },
+    expect(mocks.findOneAndUpdate).toHaveBeenCalledWith(
+      {
+        _id: "order-1",
+        confirmationEmailStatus: { $nin: ["pending", "sent"] },
+      },
+      {
+        $set: {
+          status: "paid",
+          confirmationEmailStatus: "pending",
+        },
+      },
+      { new: true, runValidators: true },
     );
+    expect(mocks.sendOrderEmail).toHaveBeenCalledWith({ _id: "order-1" });
     expect(res.json).toHaveBeenCalledWith({ received: true });
   });
 

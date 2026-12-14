@@ -36,6 +36,12 @@ const orderSchema = new mongoose.Schema(
       enum: ["pending", "paid"],
       default: "pending",
     },
+    confirmationEmailStatus: {
+      type: String,
+      enum: ["not_started", "pending", "sent", "failed"],
+      default: "not_started",
+    },
+    confirmationEmailSentAt: { type: Date },
     pickupDate: { type: Date, required: true },
     pickupTime: { type: String, required: true },
     location: {

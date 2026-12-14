@@ -4,6 +4,7 @@ import Drink from "../model/drink.model.js";
 import Order from "../model/order.model.js";
 import Topping from "../model/topping.model.js";
 import Location from "../model/location.model.js";
+import { sendOrderEmail } from "../config/nodemail.js";
 dotenv.config();
 
 const stripePrivateKey = process.env.STRIPE_PRIVATE_KEY?.trim();
@@ -232,6 +233,48 @@ export const getOrderDetails = async (req, res) => {
       return res.status(404).json({ error: "Order not found." });
     }
 
+    if (!["pending", "sent"].includes(order.confirmationEmailStatus)) {
+      const emailOrder = await Order.findOneAndUpdate(
+        {
+          _id: checkout.orderId,
+          confirmationEmailStatus: { $nin: ["pending", "sent"] },
+        },
+        {
+          $set: {
+            status: "paid",
+            confirmationEmailStatus: "pending",
+          },
+        },
+        { new: true, runValidators: true },
+      );
+
+      if (emailOrder) {
+        try {
+          await sendOrderEmail(emailOrder);
+          await Order.findByIdAndUpdate(
+            checkout.orderId,
+            {
+              $set: {
+                confirmationEmailStatus: "sent",
+                confirmationEmailSentAt: new Date(),
+              },
+            },
+            { runValidators: true },
+          );
+        } catch (error) {
+          await Order.findByIdAndUpdate(
+            checkout.orderId,
+            { $set: { confirmationEmailStatus: "failed" } },
+            { runValidators: true },
+          );
+          console.error(
+            `Unable to send confirmation email for order ${checkout.orderId}:`,
+            error,
+          );
+        }
+      }
+    }
+
     if (req.session?.cart?.length) {
       req.session.cart = [];
       await new Promise((resolve, reject) => {
@@ -314,16 +357,62 @@ export const handleStripeWebhook = async (req, res) => {
   }
 
   try {
-    const order = await Order.findByIdAndUpdate(
-      orderId,
-      { status: "paid" },
-      { new: false, runValidators: true },
+    const order = await Order.findOneAndUpdate(
+      {
+        _id: orderId,
+        confirmationEmailStatus: { $nin: ["pending", "sent"] },
+      },
+      {
+        $set: {
+          status: "paid",
+          confirmationEmailStatus: "pending",
+        },
+      },
+      { new: true, runValidators: true },
     );
+
     if (!order) {
-      console.error(
-        `Paid Stripe Checkout Session references missing order ${orderId}.`,
-      );
+      const existingOrder = await Order.findById(orderId);
+      if (existingOrder?.confirmationEmailStatus === "sent") {
+        return res.json({ received: true });
+      }
+      if (existingOrder?.confirmationEmailStatus === "pending") {
+        return res.json({ received: true });
+      }
+      if (!existingOrder) {
+        console.error(
+          `Paid Stripe Checkout Session references missing order ${orderId}.`,
+        );
+        return res.status(500).json({
+          error: "Order could not be updated.",
+        });
+      }
       return res.status(500).json({ error: "Order could not be updated." });
+    }
+
+    try {
+      await sendOrderEmail(order);
+      await Order.findByIdAndUpdate(
+        orderId,
+        {
+          $set: {
+            confirmationEmailStatus: "sent",
+            confirmationEmailSentAt: new Date(),
+          },
+        },
+        { runValidators: true },
+      );
+    } catch (error) {
+      await Order.findByIdAndUpdate(
+        orderId,
+        { $set: { confirmationEmailStatus: "failed" } },
+        { runValidators: true },
+      );
+      console.error(
+        `Unable to send confirmation email for order ${orderId}:`,
+        error,
+      );
+      return res.status(500).json({ error: "Unable to send order email." });
     }
 
     return res.json({ received: true });

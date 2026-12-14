@@ -53,7 +53,7 @@ export const sendOrderEmail = async (order) => {
       Array.isArray(drink.toppings) && drink.toppings.length
         ? `; Toppings: ${drink.toppings.join(", ")}`
         : "";
-    return `${drink.quantity}x ${drink.name} - Sugar: ${drink.sugar}, Ice: ${drink.ice}${toppings}`;
+    return `${drink.quantity} x ${drink.name} - Sugar: ${drink.sugar}, Ice: ${drink.ice}${toppings}`;
   });
 
   const ownerEmail = SMTP_USER.trim();
@@ -62,15 +62,20 @@ export const sendOrderEmail = async (order) => {
     to: order.email,
     subject: `Thank you Berry Matcha!`,
     text: [
-      "Your Berry Matcha order has been received",
+      "Your Berry Matcha order has been received.",
+      " ",
       `Order ID: ${order._id}`,
+      " ",
       `Name: ${order.name}`,
       `Location: ${order.location} at ${order.locationAddress}`,
       `Total Price: ${totalPrice}`,
       `Pickup: ${pickupDate} at ${pickupTime}`,
       "Drinks:",
       ...drinks,
+      " ",
       "Thank you Berry Matcha!",
+      " ",
+      "If you have any questions, contact us at crystal0323lin@gmail.com or call us at +1 425-757-7587.",
     ].join("\n"),
   };
   if (ownerEmail.toLowerCase() !== order.email.trim().toLowerCase()) {

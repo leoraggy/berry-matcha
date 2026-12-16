@@ -7,7 +7,11 @@ import {
 
 const mocks = vi.hoisted(() => ({
   retrieve: vi.fn(),
+  createCheckoutSession: vi.fn(),
   constructEvent: vi.fn(),
+  drinkFind: vi.fn(),
+  toppingFind: vi.fn(),
+  orderSave: vi.fn(),
   findByIdAndUpdate: vi.fn(),
   findOneAndUpdate: vi.fn(),
   findById: vi.fn(),
@@ -17,20 +21,41 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("stripe", () => ({
   default: class Stripe {
-    checkout = { sessions: { retrieve: mocks.retrieve } };
+    checkout = {
+      sessions: {
+        retrieve: mocks.retrieve,
+        create: mocks.createCheckoutSession,
+      },
+    };
     webhooks = { constructEvent: mocks.constructEvent };
   },
 }));
 
 vi.mock("../src/model/drink.model.js", () => ({
-  default: {},
+  default: { find: mocks.drinkFind },
 }));
 
 vi.mock("../src/model/order.model.js", () => ({
-  default: {
-    findByIdAndUpdate: mocks.findByIdAndUpdate,
-    findOneAndUpdate: mocks.findOneAndUpdate,
-    findById: mocks.findById,
+  default: class Order {
+    constructor(fields) {
+      Object.assign(this, fields);
+    }
+
+    save() {
+      return mocks.orderSave(this);
+    }
+
+    static findByIdAndUpdate(...args) {
+      return mocks.findByIdAndUpdate(...args);
+    }
+
+    static findOneAndUpdate(...args) {
+      return mocks.findOneAndUpdate(...args);
+    }
+
+    static findById(...args) {
+      return mocks.findById(...args);
+    }
   },
 }));
 
@@ -39,7 +64,7 @@ vi.mock("../src/config/nodemail.js", () => ({
 }));
 
 vi.mock("../src/model/topping.model.js", () => ({
-  default: {},
+  default: { find: mocks.toppingFind },
 }));
 
 vi.mock("../src/model/location.model.js", () => ({
@@ -71,6 +96,7 @@ describe("checkout controller", () => {
       pickupTime: "10:00",
       location: "Ellensburg",
       locationAddress: "123 Main Street, Ellensburg, WA",
+      comment: "Please make it less sweet.",
       drinks: [
         {
           drinkId: { toString: () => "drink-1" },
@@ -121,6 +147,7 @@ describe("checkout controller", () => {
         pickupTime: "10:00",
         location: "Ellensburg",
         locationAddress: "123 Main Street, Ellensburg, WA",
+        comment: "Please make it less sweet.",
         drinks: [
           {
             drinkId: "drink-1",
@@ -158,6 +185,72 @@ describe("checkout controller", () => {
     expect(res.json).toHaveBeenCalledWith({
       error: "Provide valid customer and pickup details and a non-empty cart.",
     });
+  });
+
+  it("saves the customer comment with the checkout order", async () => {
+    const date = new Date();
+    date.setUTCDate(date.getUTCDate() + 2);
+    const pickupDate = date.toISOString().slice(0, 10);
+    mocks.locationFindOne.mockResolvedValue({
+      address: "123 Main Street, Ellensburg, WA",
+      timezone: "UTC",
+      hours: [
+        {
+          dayOfWeek: date.getUTCDay(),
+          isClosed: false,
+          intervals: [{ open: "09:00", close: "17:00" }],
+        },
+      ],
+    });
+    mocks.drinkFind.mockResolvedValue([
+      {
+        _id: { toString: () => "drink-1" },
+        name: "Matcha",
+        price: 6,
+        isAvailable: true,
+      },
+    ]);
+    mocks.toppingFind.mockResolvedValue([]);
+    mocks.orderSave.mockImplementation(async (order) => ({
+      ...order,
+      _id: { toString: () => "order-1" },
+    }));
+    mocks.createCheckoutSession.mockResolvedValue({
+      id: "cs_test_1",
+      url: "https://checkout.stripe.test/session",
+    });
+    const res = response();
+    const req = {
+      body: {
+        name: "Customer",
+        phone: "555-0100",
+        email: "customer@example.com",
+        pickupDate,
+        pickupTime: "10:00",
+        location: "Ellensburg",
+        comment: "  Please make it less sweet.  ",
+      },
+      session: {
+        cart: [
+          {
+            drinkId: "drink-1",
+            quantity: 1,
+            sugar: "Full",
+            ice: "Normal",
+            toppingIds: [],
+          },
+        ],
+        save: (callback) => callback(null),
+      },
+    };
+
+    await postCheckout(req, res);
+
+    expect(mocks.orderSave).toHaveBeenCalledOnce();
+    expect(mocks.orderSave.mock.calls[0][0].comment).toBe(
+      "Please make it less sweet.",
+    );
+    expect(res.status).toHaveBeenCalledWith(201);
   });
 
   it.each([

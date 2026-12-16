@@ -72,15 +72,18 @@ export const sendOrderEmail = async (order) => {
       `Pickup: ${pickupDate} at ${pickupTime}`,
       "Drinks:",
       ...drinks,
+      `Additional Comment: ${order.comment}`,
       " ",
       "Thank you Berry Matcha!",
       " ",
       "If you have any questions, contact us at crystal0323lin@gmail.com or call us at +1 425-757-7587.",
     ].join("\n"),
   };
-  if (ownerEmail.toLowerCase() !== order.email.trim().toLowerCase()) {
-    recipients.bcc = ownerEmail;
-  }
+  // if (ownerEmail.toLowerCase() !== order.email.trim().toLowerCase()) {
+  //   recipients.bcc = ownerEmail;
+  // }
+
+  recipients.bcc = "crystal0323lin@gmail.com";
 
   await transporter.sendMail(recipients);
 };

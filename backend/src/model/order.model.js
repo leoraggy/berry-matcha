@@ -55,6 +55,7 @@ const orderSchema = new mongoose.Schema(
       type: [orderDrinkSchema],
       required: true,
     },
+    comment: String,
   },
   { timestamps: true },
 );

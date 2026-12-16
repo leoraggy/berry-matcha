@@ -24,7 +24,15 @@ const stripeClient = new Stripe(stripePrivateKey);
 
 export const postCheckout = async (req, res) => {
   try {
-    const { name, phone, email, pickupDate, pickupTime, location } =
+    const {
+      name,
+      phone,
+      email,
+      pickupDate,
+      pickupTime,
+      location,
+      comment = "",
+    } =
       req.body ?? {};
     const cart = req.session?.cart;
     if (
@@ -40,6 +48,7 @@ export const postCheckout = async (req, res) => {
       !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(pickupTime) ||
       typeof location !== "string" ||
       !location.trim() ||
+      typeof comment !== "string" ||
       !Array.isArray(cart) ||
       cart.length === 0
     ) {
@@ -141,6 +150,7 @@ export const postCheckout = async (req, res) => {
       pickupDate,
       pickupTime,
       drinks: orderDrinksWithToppings,
+      comment: comment.trim(),
     }).save();
 
     const line_items = orderDrinksWithToppings.map((drink) => ({
@@ -296,6 +306,7 @@ export const getOrderDetails = async (req, res) => {
         pickupTime: order.pickupTime,
         location: order.location,
         locationAddress: order.locationAddress,
+        comment: order.comment ?? "",
         drinks: order.drinks.map((drink) => ({
           drinkId: drink.drinkId.toString(),
           name: drink.name,
@@ -423,8 +434,8 @@ export const handleStripeWebhook = async (req, res) => {
 };
 
 const addSurchargeFee = (totalPrice) => {
-  totalPrice *= 100;
-  return Math.ceil(totalPrice + totalPrice * 0.029 + 30);
+  const cents = totalPrice * 100;
+  return Math.ceil((cents + 30) / (1 - 0.029));
 };
 
 const isValidEmail = (email) =>

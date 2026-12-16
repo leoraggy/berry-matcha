@@ -222,6 +222,7 @@ function Order() {
       pickupTime: formData.pickupTime,
       location: formData.location,
       locationAddress: selectedLocation.address,
+      comment: formData.comment.trim(),
     };
 
     setCheckoutError(null);
@@ -254,6 +255,7 @@ function Order() {
   return (
     <div className={styles.orderPage}>
       <title>Berry Matcha | Order</title>
+
       <div className={styles.orderContainer}>
         <div className={`${styles.orderSection} ${styles.bigOrderSection}`}>
           <h1 className={styles.orderHeader}>Place Order</h1>
@@ -399,6 +401,24 @@ function Order() {
                   </select>
                 </label>
               </div>
+            </div>
+
+            <div className={styles.orderSection}>
+              <div className={styles.orderSectionHeading}>
+                <h2>Additional Comment</h2>
+              </div>
+              <textarea
+                className={styles.comment}
+                value={formData.comment}
+                onChange={(event) =>
+                  setFormData((currentData) => ({
+                    ...currentData,
+                    comment: event.target.value,
+                  }))
+                }
+                rows={8}
+                cols={40}
+              />
             </div>
 
             <div className={styles.orderSection}>

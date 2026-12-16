@@ -86,12 +86,32 @@
 
 @media (max-width: 800px) {
   .drinkList {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
   }
 
   .drinkCard {
-    width: 80%;
+    width: 100%;
+    box-sizing: border-box;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .drinkCard img {
+    height: auto;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .drinkName {
+    min-height: 2.5em;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
   }
 
   .drinkContainer {

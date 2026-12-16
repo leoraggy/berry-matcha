@@ -67,6 +67,7 @@ function Success() {
           {order.location}
         </p>
         {order.locationAddress && <p>{order.locationAddress}</p>}
+        Comments: {order.comment}
         <h2>Order Summary</h2>
         <hr />
         {order.drinks.map((drink, index) => (

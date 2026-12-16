@@ -186,6 +186,9 @@ function DrinkCalendar() {
                 <p>
                   <strong>Location:</strong> {selectedOrder.location}
                 </p>
+                <p>
+                  <strong>Additional Comments:</strong> {selectedOrder.comment}
+                </p>
                 <h3>Drinks</h3>
                 <ul>
                   {selectedOrder.drinks.map((drink, index) => (

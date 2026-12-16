@@ -10,6 +10,7 @@ const initialFormData = {
   pickupDate: "",
   pickupTime: "",
   location: "",
+  comment: "",
 };
 
 const isValidFormData = (value) =>

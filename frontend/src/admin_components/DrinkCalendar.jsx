@@ -117,7 +117,7 @@ function DrinkCalendar() {
       style={{
         backgroundColor: "white",
         padding: "5rem",
-        margin: "5%",
+        marginBottom: "5%",
         borderRadius: "25px",
       }}
     >

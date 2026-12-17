@@ -235,8 +235,9 @@ function Admin() {
   return (
     <div className={styles.adminPage}>
       <title>Berry Matcha | Admin</title>
-      <SimpleBarChart data={drinkSales} />
       <DrinkCalendar />
+
+      <SimpleBarChart data={drinkSales} />
 
       <header className={styles.adminHeader}>
         <h1>Drink Admin</h1>

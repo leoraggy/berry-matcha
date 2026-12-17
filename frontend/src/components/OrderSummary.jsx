@@ -1,7 +1,10 @@
 import styles from "../pages/styles/Order.module.css";
+import { Link } from "react-router-dom";
 
 function OrderSummary({
   orderItems,
+  subtotal,
+  processingFee,
   totalPrice,
   totalQuantity,
   changeDrinkQuantity,
@@ -64,9 +67,20 @@ function OrderSummary({
               </ul>
             </div>
           ))}
-          <p className={styles.orderSummaryTotal}>
-            Total <strong>${totalPrice.toFixed(2)}</strong>
-          </p>
+          <div className={styles.orderSummarySubTotal}>
+            <span>Subtotal</span>
+            <strong>${subtotal.toFixed(2)}</strong>
+          </div>
+
+          <div className={styles.orderSummarySubTotal}>
+            <span>Card processing fee</span>
+            <strong>${processingFee.toFixed(2)}</strong>
+          </div>
+          <div className={styles.orderSummaryTotal}>
+            <span>Total</span>
+            <strong>${totalPrice.toFixed(2)}</strong>
+          </div>
+
           <div className={styles.orderButtonContainer}>
             {checkoutError && <p role="alert">{checkoutError}</p>}
             <button
@@ -85,7 +99,9 @@ function OrderSummary({
         </>
       ) : (
         <>
-          <p>No drinks selected.</p>
+          <p>
+            No drinks selected! <Link to="/menu">Browse the menu.</Link>
+          </p>
         </>
       )}
     </>

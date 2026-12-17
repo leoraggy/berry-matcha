@@ -96,6 +96,9 @@ describe("checkout controller", () => {
       pickupTime: "10:00",
       location: "Ellensburg",
       locationAddress: "123 Main Street, Ellensburg, WA",
+      subtotal: 6,
+      processingFee: 0.49,
+      totalPrice: 6.49,
       comment: "Please make it less sweet.",
       drinks: [
         {
@@ -147,6 +150,9 @@ describe("checkout controller", () => {
         pickupTime: "10:00",
         location: "Ellensburg",
         locationAddress: "123 Main Street, Ellensburg, WA",
+        subtotal: 6,
+        processingFee: 0.49,
+        totalPrice: 6.49,
         comment: "Please make it less sweet.",
         drinks: [
           {
@@ -187,7 +193,7 @@ describe("checkout controller", () => {
     });
   });
 
-  it("saves the customer comment with the checkout order", async () => {
+  it("applies one transaction-level fee to the checkout order", async () => {
     const date = new Date();
     date.setUTCDate(date.getUTCDate() + 2);
     const pickupDate = date.toISOString().slice(0, 10);
@@ -234,7 +240,7 @@ describe("checkout controller", () => {
         cart: [
           {
             drinkId: "drink-1",
-            quantity: 1,
+            quantity: 2,
             sugar: "Full",
             ice: "Normal",
             toppingIds: [],
@@ -247,8 +253,24 @@ describe("checkout controller", () => {
     await postCheckout(req, res);
 
     expect(mocks.orderSave).toHaveBeenCalledOnce();
-    expect(mocks.orderSave.mock.calls[0][0].comment).toBe(
-      "Please make it less sweet.",
+    const savedOrder = mocks.orderSave.mock.calls[0][0];
+    expect(savedOrder.comment).toBe("Please make it less sweet.");
+    expect(savedOrder.subtotal).toBe(12);
+    expect(savedOrder.processingFee).toBe(0.67);
+    expect(savedOrder.totalPrice).toBe(12.67);
+    expect(mocks.createCheckoutSession).toHaveBeenCalledWith(
+      expect.objectContaining({
+        line_items: [
+          expect.objectContaining({
+            price_data: expect.objectContaining({ unit_amount: 600 }),
+            quantity: 2,
+          }),
+          expect.objectContaining({
+            price_data: expect.objectContaining({ unit_amount: 67 }),
+            quantity: 1,
+          }),
+        ],
+      }),
     );
     expect(res.status).toHaveBeenCalledWith(201);
   });

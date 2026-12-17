@@ -13,6 +13,7 @@ import {
 import LocationRepository from "../data/locationRepository";
 import { useOrderForm } from "../context/useOrderForm";
 import { formatPhoneNumber } from "../data/time";
+import { calculateProcessingFee } from "../data/data";
 
 const locationRepository = new LocationRepository();
 
@@ -251,6 +252,8 @@ function Order() {
   const hasUnavailableItems = orderItems.some(
     (item) => !item.isAvailable || item.hasUnavailableToppings,
   );
+  const processingFee = calculateProcessingFee(cart.totalPrice);
+  const checkoutTotal = cart.totalPrice + processingFee;
 
   return (
     <div className={styles.orderPage}>
@@ -425,10 +428,7 @@ function Order() {
               <div className={styles.orderSectionHeading}>
                 <div>
                   <h2>Order Summary</h2>
-                  <p>
-                    Add drinks from their detail pages.{" "}
-                    <Link to="/menu">Browse the menu</Link>
-                  </p>
+                  <p>All payments include a 2.9% + $0.30 processing fee.</p>
                 </div>
                 <span className={styles.drinkLimit}>
                   {cart.totalQuantity} / 5
@@ -436,7 +436,9 @@ function Order() {
               </div>
               <OrderSummary
                 orderItems={orderItems}
-                totalPrice={cart.totalPrice}
+                subtotal={cart.totalPrice}
+                processingFee={processingFee}
+                totalPrice={checkoutTotal}
                 totalQuantity={cart.totalQuantity}
                 changeDrinkQuantity={changeDrinkQuantity}
                 updatingItemId={updatingItemId}

@@ -94,6 +94,9 @@ function Success() {
             </div>
           </div>
         ))}
+        <p>Subtotal: ${Number(order.subtotal).toFixed(2)}</p>
+        <p>Card processing fee: ${Number(order.processingFee).toFixed(2)}</p>
+        <p>Total charged: ${Number(order.totalPrice).toFixed(2)}</p>
       </div>
     </div>
   );

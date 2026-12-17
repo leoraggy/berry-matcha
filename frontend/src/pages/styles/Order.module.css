@@ -629,6 +629,14 @@
   font-size: 1.2rem;
 }
 
+.orderSummarySubTotal {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1rem;
+  color: #405642;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
 .comment {
   width: 100%;
   border-radius: 9px;

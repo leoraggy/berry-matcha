@@ -30,6 +30,8 @@ const orderSchema = new mongoose.Schema(
     name: { type: String, required: true },
     phone: { type: String, required: true },
     email: { type: String, required: true },
+    subtotal: Number,
+    processingFee: Number,
     totalPrice: { type: Number, required: true },
     status: {
       type: String,

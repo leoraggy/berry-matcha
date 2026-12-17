@@ -12,6 +12,11 @@ const accordionData = [
     content: "Yes, at checkout you can adjust!",
   },
   {
+    title: "What is the card processing fee?",
+    content:
+      "I'm using Stripe for my payment processing. Stripe has a card processing fee (2.9% + $0.30) for every transaction, which is calculated and applied at checkout. Unfortunately there isn't any fee-free option.",
+  },
+  {
     title: "Who made this website?",
     content:
       "Leo and Erica! Leo Ragual is the developer, Erica made the cute logo and art. To contact the developer:",

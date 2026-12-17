@@ -43,6 +43,15 @@ export const sendOrderEmail = async (order) => {
     currency: "USD",
   }).format(order.totalPrice);
 
+  const subtotal = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(order.subtotal ?? order.totalPrice);
+  const processingFee = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(order.processingFee ?? 0);
+
   const [hour24, minute] = order.pickupTime.split(":").map(Number);
   const pickupTime = `${hour24 % 12 || 12}:${String(minute).padStart(2, "0")} ${
     hour24 < 12 ? "AM" : "PM"
@@ -68,7 +77,9 @@ export const sendOrderEmail = async (order) => {
       " ",
       `Name: ${order.name}`,
       `Location: ${order.location} at ${order.locationAddress}`,
-      `Total Price: ${totalPrice}`,
+      `Subtotal: ${subtotal}`,
+      `Card processing fee: ${processingFee}`,
+      `Total charged: ${totalPrice}`,
       `Pickup: ${pickupDate} at ${pickupTime}`,
       "Drinks:",
       ...drinks,

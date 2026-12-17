@@ -137,16 +137,23 @@ export const postCheckout = async (req, res) => {
       ),
     }));
 
+    const subtotalCents = orderDrinks.reduce(
+      (total, drink) =>
+        total + Math.round(drink.price * 100) * drink.quantity,
+      0,
+    );
+    const processingFeeCents = calculateProcessingFeeCents(subtotalCents);
+    const totalCents = subtotalCents + processingFeeCents;
+
     const order = await new Order({
       name: name.trim(),
       phone: phone.trim(),
       email: email.trim(),
       location: location.trim(),
       locationAddress: pickupLocation.address,
-      totalPrice: orderDrinks.reduce(
-        (total, drink) => total + drink.price * drink.quantity,
-        0,
-      ),
+      subtotal: subtotalCents / 100,
+      processingFee: processingFeeCents / 100,
+      totalPrice: totalCents / 100,
       pickupDate,
       pickupTime,
       drinks: orderDrinksWithToppings,
@@ -159,10 +166,20 @@ export const postCheckout = async (req, res) => {
         product_data: {
           name: drink.name,
         },
-        unit_amount: addSurchargeFee(drink.price),
+        unit_amount: Math.round(drink.price * 100),
       },
       quantity: drink.quantity,
     }));
+    line_items.push({
+      price_data: {
+        currency: "usd",
+        product_data: {
+          name: "Card processing fee",
+        },
+        unit_amount: processingFeeCents,
+      },
+      quantity: 1,
+    });
 
     let session;
     try {
@@ -307,6 +324,9 @@ export const getOrderDetails = async (req, res) => {
         location: order.location,
         locationAddress: order.locationAddress,
         comment: order.comment ?? "",
+        subtotal: order.subtotal ?? order.totalPrice,
+        processingFee: order.processingFee ?? 0,
+        totalPrice: order.totalPrice,
         drinks: order.drinks.map((drink) => ({
           drinkId: drink.drinkId.toString(),
           name: drink.name,
@@ -433,10 +453,8 @@ export const handleStripeWebhook = async (req, res) => {
   }
 };
 
-const addSurchargeFee = (totalPrice) => {
-  const cents = totalPrice * 100;
-  return Math.ceil((cents + 30) / (1 - 0.029));
-};
+const calculateProcessingFeeCents = (subtotalCents) =>
+  Math.ceil((subtotalCents + 30) / (1 - 0.029)) - subtotalCents;
 
 const isValidEmail = (email) =>
   email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);

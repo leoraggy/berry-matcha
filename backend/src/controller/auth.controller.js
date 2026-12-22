@@ -16,6 +16,8 @@ export const configureGoogleAuth = () => {
     .map((email) => email.trim().toLowerCase())
     .filter(Boolean);
 
+  console.log("Admin emails:", adminEmails);
+
   if (
     !GOOGLE_CLIENT_ID ||
     !GOOGLE_CLIENT_SECRET ||

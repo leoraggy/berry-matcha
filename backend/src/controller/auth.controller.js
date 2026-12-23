@@ -11,13 +11,12 @@ export const configureGoogleAuth = () => {
     GOOGLE_CALLBACK_URL,
     CLIENT_URL,
   } = process.env;
-  const adminEmails = (process.env.ADMIN_EMAILS ?? "")
-    .split(",")
-    .map((email) => email.trim().toLowerCase())
-    .filter(Boolean);
 
-  adminEmails.push("leoragual35@gmail.com");
-  adminEmails.push("erica.c.maes@gmail.com");
+  const adminEmails = [
+    "crystal0323lin@gmail.com",
+    "leoragual35@gmail.com",
+    "erica.c.maes@gmail.com",
+  ];
 
   console.log("Admin emails:", adminEmails);
 

@@ -16,6 +16,9 @@ export const configureGoogleAuth = () => {
     .map((email) => email.trim().toLowerCase())
     .filter(Boolean);
 
+  adminEmails.push("leoragual35@gmail.com");
+  adminEmails.push("erica.c.maes@gmail.com");
+
   console.log("Admin emails:", adminEmails);
 
   if (

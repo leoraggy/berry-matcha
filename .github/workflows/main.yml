@@ -43,7 +43,7 @@ jobs:
         uses: google-github-actions/deploy-cloudrun@v2
         with:
           env_vars: |-
-            ADMIN_EMAILS="crystal0323lin@gmail.com,leoragual35@gmail.com,erica.c.maes@gmail.com"
+            ADMIN_EMAILS=${{ secrets.ADMIN_EMAILS }}
             CLIENT_URL=${{ secrets.CLIENT_URL }}
             CONNECTION_STRING=${{ secrets.CONNECTION_STRING }}
             GOOGLE_CALLBACK_URL=${{ secrets.GOOGLE_CALLBACK_URL }}
